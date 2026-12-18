@@ -792,6 +792,183 @@ th{cursor:pointer;user-select:none}
 }
 
 </style>
+<style>
+/* Shared workspace */
+body #main.journey,body #rail,body #topHeader{--canvas:#f5f6fa;--rule:#e6e8f0;--card:#fff;--ink:#16192a;--ink-soft:#495366;--ink-mute:#576075;--jr-rule:#e5e7f0;--jr:#5349ca;--ds:#554ad0;font:450 14px/1.45 Geist,Inter,Arial,sans-serif;background:#f5f6fa!important;color:var(--ink)}
+body #rail{background:white!important;border:0!important}
+body #rail>div:first-child{padding:21px 23px!important}
+#rail>div:first-child:after{content:"Land markets";display:block;font:600 17px Geist,Arial;letter-spacing:-.04em;margin-top:7px}
+#rail #nav a.text-nav-i{font-size:14px!important;min-height:44px;border-radius:12px;color:#51586d!important}
+#rail #nav a.text-nav-i.ac,#rail #nav a.text-nav-i:hover{color:#4638bc!important;background:#f0eefe!important}
+#rail #nav>div{color:#697085!important;letter-spacing:.07em!important}
+#main.journey #topHeader{padding:10px 26px!important;min-height:60px;border-bottom:none!important;gap:12px!important}
+#main #topHeader :is(#breadcrumbWrap,#avatarDot,#sPills,#viewToggle){display:none!important}
+#main #topActions{flex:1!important;justify-content:flex-end}
+#main #searchWrap{width:min(420px,90%);background:white!important;padding:8px 16px!important;gap:10px!important;border:1px solid #e2e5f1}
+#main #srcIn{width:100%!important;font-size:14px!important}
+#main #acDrop{width:100%;max-height:360px;overflow-y:auto;top:100%;left:0;background:white!important;padding:6px;border-radius:14px;box-shadow:0 12px 40px #24305524!important}
+#main #acDrop button{display:block;text-align:left;padding:10px;width:100%;font-weight:550;border-radius:10px}
+#main #acDrop :is(.chosen,button:hover){background:#f2f1ff}
+.ds-option small,.ds-kpi small{display:block;color:#60677e;font-weight:450;font-size:12px}
+#deskMenu{display:none}
+#deskDrawer{margin:auto;border:0;width:min(320px,90vw);padding:16px;border-radius:20px}
+#deskDrawer button{display:block;text-align:left;width:100%;padding:12px;color:#16192a;border-radius:10px}
+#deskDrawer [aria-pressed=true]{background:#efeeff}
+#main.journey #prodStatusBanner{margin-block:0!important;padding-block:0!important}
+#main.journey .prod-status-compact{border:0!important;border-radius:11px!important}
+#main.journey .prod-status-compact>summary{padding:8px 14px!important;min-height:32px!important;font-size:12px!important}
+#main.journey #content{padding-top:16px!important;--rv-rule:#e5e7f0;--rv-soft:#60677e;--rv-ink:#171b2c}
+#main.journey #content :is(h1,h2,h3,.jr-caption){font-family:Geist,Arial,sans-serif!important;letter-spacing:-.035em!important;color:#171b2c!important;font-weight:560!important}
+#main.journey #content h1{font-size:clamp(26px,2.4vw,38px);line-height:1.18}
+#main.journey #content h2{font-size:20px;line-height:1.35}
+#main.journey #content h3,#main.journey .market-card>.jr-caption{font-size:17px}
+#main.journey .ds-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:3px 0 12px}
+#main.journey .ds-head small{font-size:15px;color:#596477;font-weight:450;letter-spacing:0;margin-left:12px;white-space:nowrap}
+#main.journey .ds-head .macro-breadcrumb{margin:0;display:flex;gap:9px;align-items:center;color:#9da4b1}
+#main.journey .ds-head .macro-breadcrumb button,.ds-audit button,.ds-foot button{background:none;border:none;color:#565f75;font-size:13px;padding:4px 0;min-height:28px;cursor:pointer}
+.ds-audit{margin-left:auto}
+.ds-audit button{color:#945015;background:#fff6e6;padding:6px 11px;border-radius:20px}
+.ds-head button:hover,.ds-foot button:hover{text-decoration:underline}
+.ds-tabs,.ds-states,.ds-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ds-states button,#main.journey .jr-range button,.ds-action{font:550 13px Geist,Arial;color:#475168;border:0;border-radius:20px;background:transparent;padding:8px 12px;min-height:34px}
+.ds-states,#main.journey .jr-range{background:#ebedf5;border-radius:22px;gap:0;padding:3px}
+.ds-states button[aria-pressed=true],#main.journey .jr-range button[aria-pressed=true],.ds-action{background:white;color:#191d31;box-shadow:0 2px 7px #19203d12}
+.ds-tabs{gap:clamp(14px,2vw,32px);border-bottom:1px solid #dee1eb;margin-bottom:18px}
+.ds-tabs button{font-size:15px;font-weight:520;background:none;border:none;padding:10px 1px 12px;color:#545e73;border-bottom:3px solid transparent}
+.ds-tabs button[aria-selected=true],.ds-tabs button:hover{border-color:var(--ds);color:#493cbc}
+.ds-foot{gap:18px;margin:20px 0}
+.ds-cards,.ds-main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+#main.journey .ds-cards{margin-top:0}
+.ds-main{grid-template-columns:minmax(0,1.75fr) minmax(310px,1fr)}
+.ds-box,.ds-kpi,#main.journey :is(.market-card,.jr-stats,.jr-board,.jr-meters,.rv-size,.rv-compare,.jr-area,.coverage-panel){background:#fff;border:1px solid #e9ebf3;border-radius:20px;padding:22px;box-shadow:0 3px 8px #14295b04;min-width:0}
+#main.journey .ds-kpi{display:grid;text-align:left;position:relative;grid-template-columns:1fr;gap:3px;color:#171a2b;overflow:hidden;padding:19px 22px 14px}
+#main.journey .ds-kpi[aria-pressed=true],#main.journey .ds-kpi:hover{box-shadow:0 0 0 1.5px var(--tone) inset;background:linear-gradient(120deg,white 30%,color-mix(in srgb,var(--tone) 6%,white))}
+.ds-kpi>span:first-child{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:530}
+.ds-kpi>span:first-child:before{content:"";width:9px;height:9px;background:var(--tone);border-radius:50%}
+#main.journey .ds-kpi strong{font:550 clamp(26px,2.5vw,40px)/1.2 Geist,Arial;letter-spacing:-.05em;color:#151829}
+#main.journey .ds-kpi .rv-spark{width:100%;height:58px;margin:6px auto;color:var(--tone)!important;fill:currentColor}
+#main.journey .ds-kpi .rv-missing{height:70px;display:flex;align-items:center;color:#58647b}
+.ds-deltas{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap;font-size:12px;color:#606980;padding-top:9px;border-top:1px solid #eef0f5}
+.ds-deltas span span{font-weight:600;color:#1b263b}
+.ds-deltas .rv-up{color:#007258}.ds-deltas .rv-down{color:#b63b4c}
+.ds-hero{position:relative;min-width:0;display:grid}
+#main.journey .ds-hero .market-card{margin:0}
+#main.journey .ds-hero>.jr-range{position:absolute;right:60px;top:15px;z-index:2}
+#main.journey .ds-hero .market-chart{height:265px}
+#main.journey .ds-box>p,.ds-hint,#main.journey .market-card>.jr-caption+p{color:#5a6479;font:450 13px/1.55 Geist,Arial;margin:5px 0 12px}
+.ds-rank-link,.ds-vol{display:grid;align-items:center;gap:12px;grid-template-columns:1.4fr 1fr 48px 8px;width:100%;padding:9px 0;font-size:14px;text-align:left;font-weight:500}
+.ds-rank-link b{text-align:right;font-weight:550}
+.ds-rank-link:hover,.ds-table button:hover{color:#4438c0;text-decoration:underline}
+:is(.ds-rank-link,.ds-vol) i{display:block;height:8px;background:#f0f1f7;border-radius:6px}
+:is(.ds-rank-link,.ds-vol) em{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8f89ef,#554bd8)}
+.ds-scroll{overflow:auto}
+#main.journey .ds-table{width:100%;font:450 14px/1.4 Geist,Arial;letter-spacing:0}
+#main.journey .ds-table :is(th,td){font:inherit;text-transform:none;letter-spacing:0;padding:14px 10px;text-align:right;border-bottom:1px solid #eef0f5;white-space:nowrap;color:#192039}
+#main.journey .ds-table th:first-child{text-align:left;font-weight:550;white-space:normal}
+#main.journey .ds-table thead th{background:#f6f7fb;color:#505c76;font-size:13px;font-weight:520}
+.ds-table tbody tr:hover,.ds-table tbody tr:has(.ds-current,.ds-place[aria-pressed=true]){background:#f2f2ff}
+#main .ds-table button{font-weight:550;color:#4339bb;border:none;background:none;padding:4px}
+.ds-vol{grid-template-columns:minmax(55px,1fr) 44px;text-align:right;padding:0;max-width:220px;margin-left:auto}
+.ds-vol em{background:#19a89a}
+.ds-box+.ds-box{margin-top:16px}
+#main.journey :is(.jr-stats strong,.jr-stats span,.jr-meters h3,.jr-line h2){color:#191d32}
+#main.journey .jr-stats>div+div{border-left:1px solid #eeeef6;padding-left:20px}
+#main.journey :is(.jr-area button,.market-actions button[aria-pressed=true],.rv-controls button){background:#5147ca;color:white}
+#main.journey .jr-area #jr-options button{background:white;color:#252944}
+#main.journey .jr-area #jr-options button:hover{background:#eeecff}
+#main.journey .jr-area{padding:10px}
+#main.journey .jr-meters{padding:16px}
+#main.journey :is(button,summary,a):focus-visible{outline:3px solid #483ec2;outline-offset:2px}
+@media(max-width:1140px){.ds-main{grid-template-columns:1fr}.ds-rank-link{grid-template-columns:1fr 2fr 50px 8px}.ds-deltas{font-size:11px}}
+@media(max-width:950px){
+body #rail{display:none!important}body #main.journey{margin-left:0!important;margin-bottom:0!important}
+#deskMenu{display:block;order:-2;padding:5px}
+#main #topHeader #navForwardBtn{display:none}
+#main #topHeader>div:first-child{display:flex!important}
+#main.journey #topHeader{padding:9px 12px!important;gap:5px!important;flex-wrap:nowrap}
+#main.journey #topHeader #topActions{width:auto!important}
+#main #searchWrap{width:100%!important}
+#main #srcIn{font-size:13px!important}
+#main #acDrop{min-width:255px;left:auto;right:0}
+#main.journey .ds-head{gap:6px}
+.ds-tabs{gap:12px}
+#main.journey .ds-kpi{padding:14px}
+}
+@media(max-width:700px){
+.ds-main,.ds-cards{grid-template-columns:1fr;gap:10px;margin-bottom:10px}
+#main.journey .ds-kpi{grid-template-columns:1.25fr 1fr;padding:12px 15px}
+.ds-kpi>.rv-spark,.ds-kpi>.rv-missing{grid-column:2;grid-row:1/4;align-self:center}
+.ds-deltas{grid-column:1/-1;margin-top:6px}
+#main.journey .ds-kpi .rv-spark{height:48px}
+.ds-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0 5px;margin-bottom:12px}
+.ds-tabs button{min-height:43px;font-size:13px;padding:5px 0;line-height:1.2}
+.ds-audit{margin-left:0}.ds-audit button{font-size:12px}
+.ds-states{width:100%;display:grid;grid-template-columns:repeat(5,1fr);justify-content:center}
+.ds-states button{padding:5px}
+#main.journey .ds-hero>.jr-range{position:static;margin-bottom:8px;justify-self:center}
+.ds-box,#main.journey :is(.market-card,.jr-stats,.jr-board,.jr-meters,.rv-size,.rv-compare){padding:14px;border-radius:16px}
+#main.journey .ds-table :is(th,td){display:flex;justify-content:space-between;gap:4px;align-items:center;white-space:normal;padding:4px 0;border:0}
+#main.journey .ds-table thead{display:none}
+#main.journey .ds-table tbody,#main.journey .ds-table tr{display:block}
+#main.journey .ds-table tr{padding:8px;border-bottom:1px solid #eceef4}
+.ds-table td:before{content:attr(data-label);font-size:12px;color:#60677e}
+.ds-vol{width:55%}
+.ds-rank-link{grid-template-columns:1.5fr 1fr 44px 8px;font-size:13px}
+#main.journey .jr-stats>div+div{border:0;padding-left:10px}
+.ds-foot{gap:8px 16px}
+}
+
+.ds-highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;margin:0 0 16px}
+.ds-highlights .ds-box+.ds-box{margin:0}
+.ds-bars>div{display:grid;align-items:center;grid-template-columns:minmax(100px,1fr) minmax(50px,1.5fr) 64px;gap:12px;min-height:33px;font-size:14px}
+.ds-bars b{font-weight:550;text-align:right}
+.ds-bars i{display:block;background:#f1f3f9;height:13px;border-radius:5px}
+.ds-bars em{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,color-mix(in srgb,var(--tone) 62%,white),var(--tone))}
+#main.journey #searchWrap #srcIn{min-height:24px;height:24px;padding:0 3px!important}
+#main.journey .ds-hero .market-card .jr-caption{padding-right:270px}
+#main.journey .ds-chart-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;margin:8px 0 16px}
+#main.journey .ds-chart-controls h2{margin:0}
+#main.journey .ds-box.ds-lots .jr-line{margin-top:0}
+#main.journey .ds-kpi svg{pointer-events:none}
+#main.journey .ds-hint{padding:5px 0}
+#main.journey #content .ds-cards{margin-bottom:16px}
+#main.journey .ds-price-call{padding:12px 16px;border-radius:12px;background:#eeedff;margin:10px 0;font-weight:550}
+#main.journey .ds-bars>p{margin-bottom:10px}
+#main.journey #prodStatusBanner .prod-status-card.prod-status-compact>summary{padding:8px 14px!important;min-height:35px!important;margin:0!important}
+#main.journey #prodStatusBanner .prod-status-card.prod-status-compact{padding:0!important;min-height:0!important}
+#main.journey #content .rv-compare{overflow:hidden}
+#main.journey #content .jr-area button.jr-clear{background:#eeeff6;color:#454d63;border:none}
+@media(max-width:700px){
+#main.journey .ds-hero .market-card .jr-caption{padding-right:24px}
+#main.journey .ds-bars>div{font-size:13px;gap:7px}
+#main.journey .ds-bars i{height:10px}
+#main.journey .ds-audit{margin:0}
+#main.journey .ds-tabs button{min-height:39px}
+#main.journey #prodStatusBanner .prod-status-card.prod-status-compact>summary{display:flex!important;align-items:center;flex-wrap:wrap;gap:4px 7px!important;line-height:1.35!important;font-size:12px!important}
+#main.journey #prodStatusBanner .prod-status-card.prod-status-compact .prod-analysis-asof{order:3;flex-basis:100%;font-size:11px!important;line-height:1.35!important}
+#main.journey .prod-audit-action{margin-left:auto!important}
+#main.journey .ds-head{gap:4px 10px}
+#main.journey .ds-head small{font-size:13px}
+#main.journey .ds-head h1{margin-bottom:0}
+#main.journey .ds-states{border-radius:12px}
+#main.journey .ds-kpi small{font-size:11px}
+#main.journey .ds-chart-controls .jr-range button{padding:8px}
+#main.journey .ds-highlights{display:flex;flex-direction:column;gap:10px}
+}
+
+.ds-bar-label{text-align:left;font:inherit;color:#332e8c}.ds-bar-label:hover{text-decoration:underline}
+/* Keep figures and labels legible in dense data tables, including expanded charts. */
+#main.journey .market-table-wrap{max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain}
+#main.journey .market-table-wrap table{table-layout:auto!important;width:max-content!important;min-width:100%!important;max-width:none!important}
+#main.journey .market-table-wrap table :is(th,td){overflow-wrap:normal!important;word-break:normal!important;white-space:nowrap!important;letter-spacing:0!important;text-transform:none!important;line-height:1.4}
+#main.journey .market-table-wrap table :is(th,td):first-child{white-space:normal!important;min-width:118px;max-width:170px;box-shadow:2px 0 2px #252a5312}
+#main.journey .market-table-wrap table th button{font-weight:550;color:#493abc;background:none;border:0;text-align:left;padding:4px 0;white-space:normal;letter-spacing:0;text-transform:none}
+@media(max-width:700px){
+#main.journey [data-canonical-page="registry"] .market-card:has(.market-table-wrap)>.jr-caption+p:after{content:"  Swipe across for more columns.";font-weight:600;color:#4036a2}
+#main.journey .market-table-wrap table :is(th,td):first-child{min-width:104px;max-width:120px}
+#main.journey .market-table-wrap table :is(th,td){padding:10px 8px}
+}
+</style>
 </head>
 <body class="theme-clean mode-compact num-sans h-screen overflow-hidden">
 
@@ -800,7 +977,7 @@ th{cursor:pointer;user-select:none}
     <div class="welcome-kicker">Grange · Retail lot prices</div>
     <h1 id="welcomeTitle" class="welcome-title">Start with Australia. Explore your market.</h1>
     <div id="welcomeCopy" class="welcome-copy">
-      <p>See how prices and recorded sales have changed. Choose a state, growth area or suburb, then enter a lot size to compare asking and sold rates.</p>
+      <p>See how prices and recorded sales have changed. Search for a market or choose a state. Use the tabs to see prices, sales and lot sizes. Select a headline figure to change the main chart.</p>
       <p><strong>Check the snapshot date before using these figures.</strong> Sales history is incomplete and recent sales may be missing. Open Data Coverage to see which suburbs and periods are included.</p>
     </div>
     <div class="welcome-actions">
@@ -833,7 +1010,7 @@ th{cursor:pointer;user-select:none}
       <button id="navBackBtn" class="nav-step-btn" onclick="navBack()" aria-label="Go back" title="Back"><span class="material-symbols-outlined">arrow_back</span></button>
       <button id="navForwardBtn" class="nav-step-btn" onclick="navForward()" aria-label="Go forward" title="Forward"><span class="material-symbols-outlined">arrow_forward</span></button>
     </div>
-    <!-- Left: breadcrumb + tab title as quiet label -->
+    <button type="button" id="deskMenu" aria-label="All sections" onclick="deskMenuOpen()"><span aria-hidden="true" class="material-symbols-outlined">menu</span></button><dialog id="deskDrawer" aria-label="Navigation"></dialog><!-- Left: breadcrumb + tab title as quiet label -->
     <div id="breadcrumbWrap" class="flex items-center gap-3" style="flex:0 0 auto">
       <span class="sc-label" style="color:var(--ink-mute)">Grange</span>
       <span style="color:var(--ink-faint)">·</span>
@@ -850,7 +1027,7 @@ th{cursor:pointer;user-select:none}
       </div>
       <div class="relative flex items-center" id="searchWrap" style="background:var(--rule-soft);border-radius:999px;padding:4px 12px;gap:6px">
         <span class="material-symbols-outlined" style="font-size:14px;color:var(--ink-mute)">search</span>
-        <input id="srcIn" placeholder="Search suburbs…" oninput="onSearchInput(this.value)" onkeydown="onSearchKey(event)" onfocus="showAC()" autocomplete="off" style="background:transparent;border:none;outline:none;font-size:11px;color:var(--ink);width:120px" />
+        <input id="srcIn" placeholder="Search markets" aria-label="Search markets or postcodes" oninput="onSearchInput(this.value)" onkeydown="onSearchKey(event)" onfocus="showAC()" autocomplete="off" style="background:transparent;border:none;outline:none;font-size:11px;color:var(--ink);width:120px" />
         <div id="acDrop" class="hidden absolute top-10 left-0 w-72 max-h-64 overflow-y-auto z-50" style="background:var(--card-raised);border:1px solid var(--rule);box-shadow:var(--shadow-lg);border-radius:var(--radius-sm)"></div>
       </div>
       <button id="tweaksBtn" onclick="toggleTweaks(event)" aria-label="Open Tweaks" class="flex items-center gap-2" style="padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:9px;text-transform:uppercase;letter-spacing:0.2em;font-weight:600;border:none;cursor:pointer;transition:opacity .15s">
@@ -1370,12 +1547,13 @@ function getPriorityCorridors(available,max){
 
 // Shared market navigation. Secondary tools keep the same exact market.
 const jrPages={
- overview:['Overview','Read the market'], pricing:['Pricing','Read the market'],velocity:['Sales velocity','Read the market'],health:['Market health','Read the market'],compare:['Compare markets','Read the market'],
- corridors:['Growth areas','Explore places'],suburb:['Suburb profile','Explore places'],registry:['Lot registry','Explore places'],
+ overview:['Markets','Read the market'], pricing:['Pricing','Read the market'],velocity:['Sales velocity','Read the market'],health:['Market health','Read the market'],compare:['Compare markets','Read the market'],
+ corridors:['Growth areas','Explore places'],suburb:['Suburbs','Explore places'],registry:['Lot registry','Explore places'],
  coverage:['Data coverage','Evidence'],movers:['Market movers','Restricted'],insights:['Insights','Restricted']
 };
 function jrMove(name){return '<button class="jr-next" data-page="'+name+'" onclick="go(this.dataset.page)">'+jrPages[name][0]+' <span aria-hidden="true">→</span></button>'}
-function jrNav(page){
+function jrNav(page){return ''}
+function legacyMobile(page){
  const jump=Object.entries(jrPages).map(([id,[name]])=>'<option value="'+id+'"'+(id===page?' selected':'')+'>'+name+'</option>').join('');
  return '<div class="jr-mobile"><label>Explore<select id="jr-jump" onchange="go(this.value)">'+jump+'</select></label></div>'
 }
@@ -1395,7 +1573,7 @@ function jrTrend(items,key,title,note){
  const series=items.map(({cell,name})=>{
    const map=new Map()
    for(const p of cell?.ts?.soldMonthly||[])map.set(p.m,map.has(p.m)?null:p)
-   return {label:name,data:months.map(m=>rlpMetric(map.get(m),key)),_currency:['medPrice','medRate'].includes(key),_unit:key==='medSize'?' m²':key==='medRate'?' /m²':''}
+   return {label:name,borderColor:deskMetrics[key]?.[1],backgroundColor:(deskMetrics[key]?.[1]||jrColours[0])+'bd',data:months.map(m=>rlpMetric(map.get(m),key)),_currency:['medPrice','medRate'].includes(key),_unit:key==='medSize'?' m²':key==='medRate'?' /m²':''}
  })
  return marketChart(title,note,months.map(m=>rlpDate(m,true)),series,key==='count'?'bar':'line')
 }
@@ -1419,6 +1597,7 @@ function jrAreas(cell,dim,field,label){
  return '<section class="jr-board">'+jrLine(label,'Top '+rows.length+' · select a place')+rows.map(r=>'<button data-field="'+dim+'" data-state="'+E(r.state||cState||'')+'" data-place="'+E(r[dim])+'" onclick="jrPlace(this.dataset)"><span>'+E(r[dim])+(r.state&&!cState?' · '+E(r.state):'')+'</span><span class="jr-track"><i style="width:'+100*r[field]/max+'%"></i></span><b>'+jrNumber(r[field])+' ›</b></button>').join('')+'</section>'
 }
 function jrPlace({field,state,place}){
+ marketUi.deskTab=null
  const before=navSnapshot()
  if(state)cState=state
  if(field==='suburb'){
@@ -1449,7 +1628,264 @@ function jrSupply(cell,page){
  jrHistory(cell,page==='health'?['medRate','medSize']:['count','medPrice'])+
  jrAreas(cell,dim,page==='health'?'listings':'sold_12m',page==='health'?'Where is land for sale?':'Most recorded sales in 12 months')
 }
-const jrColours=['#196452','#795199','#ba561e','#285fa0','#a12b55','#746011']
+// One market context. Destinations change place, tabs change the question.
+const deskRoutes=['overview','pricing','velocity','health','corridors','suburb']
+const deskEscape=x=>askingSoldEscape(String(x??''))
+const deskTabs={overview:'Overview',pricing:'Pricing',velocity:'Sales velocity',health:'Supply',sizes:'Lot sizes',estates:'Estates',nearby:'Nearby suburbs'}
+function deskSection(){
+ return deskRoutes.includes(pg)?(activeSub?'suburb':marketUi?.corridor||marketUi?.lga?'corridors':pg==='suburb'||pg==='corridors'?pg:'overview'):pg
+}
+function deskSync(){
+ const section=deskSection()
+ document.querySelectorAll('#nav a[data-id]').forEach(a=>{
+ const yes=a.dataset.id===section
+ a.classList.toggle('ac',yes)
+ if(yes)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+ })
+ hideAC()
+}
+function deskNav(id){
+ const before=navSnapshot()
+ marketUi.deskTab=null
+ if(id==='coverage'){marketOpenCoverage(marketFilters());return}
+ if(id==='overview'||id==='corridors'||id==='suburb'){
+ if(id==='overview'){cState=null;marketUi.source=null}
+ if(id!=='suburb'||!marketUi.corridor)Object.assign(marketUi,{lga:null,corridor:null})
+ setActiveSuburbName(null);marketUi.estate=null
+ }
+ pg=id;commitNavChange(before);syncNavigationChrome();render()
+}
+function deskMenuOpen(){
+ const d=document.getElementById('deskDrawer')
+ d.innerHTML='<button onclick="this.closest(\'dialog\').close()">Close ×</button>'+[...document.querySelectorAll('#nav a')].map(a=>`<button onclick="this.closest('dialog').close();deskNav('${a.dataset.id}')" aria-pressed="${a.dataset.id===deskSection()}">${deskEscape(jrPages[a.dataset.id][0])}</button>`).join('')
+ d.showModal()
+}
+function deskSearch(v){
+ const q=v.trim().toLowerCase(),box=document.getElementById('acDrop')
+ hideAC();acIdx=-1
+ if(!q)return
+ const matches=jrOptions().filter(o=>q.split(/\s+/).every(w=>(o.name+' '+o.caption).toLowerCase().includes(w)))
+ .sort((a,b)=>Number(!q.startsWith(a.name.toLowerCase()))-Number(!q.startsWith(b.name.toLowerCase()))||Number(!a.name.toLowerCase().startsWith(q))-Number(!b.name.toLowerCase().startsWith(q))||a.name.length-b.name.length||Number(!a.filters.suburb)-Number(!b.filters.suburb))
+ box.innerHTML=matches.slice(0,24).map(o=>`<button class="ds-option" data-f="${deskEscape(JSON.stringify(o.filters))}" onclick="deskOpen(JSON.parse(this.dataset.f),true)">${deskEscape(o.name)}<small>${deskEscape(o.caption)}</small></button>`).join('')||'<p>No matching market</p>'
+ box.classList.remove('hidden')
+}
+function deskSearchKey(e){
+ const items=document.querySelectorAll('#acDrop button')
+ if(e.key==='Escape')hideAC()
+ if(!items.length)return
+ if(e.key==='Enter'){e.preventDefault();items[Math.max(0,acIdx)]?.click()}
+ if(['ArrowDown','ArrowUp'].includes(e.key)){
+ e.preventDefault();acIdx=Math.max(0,Math.min(items.length-1,acIdx+(e.key==='ArrowDown'?1:-1)))
+ items.forEach((el,i)=>el.classList.toggle('chosen',i===acIdx));items[acIdx].scrollIntoView({block:'nearest'})
+ }
+}
+function deskOpen(f,retain=false){
+ const before=navSnapshot(),prev=deskCurrent()
+ cState=f.state||null;setActiveSuburbName(f.suburb||null,cState)
+ Object.assign(marketUi,{corridor:f.corridor||null,lga:f.lga||null,estate:f.estate||null,macroPeer:null,deskTab:null})
+ pg=activeSub?'suburb':f.corridor||f.lga?'corridors':'overview'
+ if(retain&&deskAllowed().includes(prev))marketUi.deskTab=prev
+ document.getElementById('srcIn')?.blur()
+ commitNavChange(before);syncNavigationChrome();render()
+}
+function deskEstate(value){
+ const f={state:cState,suburb:activeSub,estate:value}
+ if(marketResolveScope({...f,source:marketUi.source}))deskOpen(f)
+}
+function deskAllowed(){return Object.keys(deskTabs).filter(t=>!['nearby','estates'].includes(t)||activeSub&&!marketUi.estate)}
+function deskCurrent(){return deskRoutes.includes(pg)&&deskAllowed().includes(marketUi.deskTab)?marketUi.deskTab:['pricing','velocity','health'].includes(pg)?pg:'overview'}
+function deskTab(id){
+ const before=navSnapshot()
+ marketUi.deskTab=id
+ if(['pricing','velocity','health'].includes(id))pg=id
+ else pg=activeSub?'suburb':marketUi.corridor||marketUi.lga?'corridors':'overview'
+ commitNavChange(before);syncNavigationChrome();render()
+ document.querySelector('#dt-'+id)?.focus({preventScroll:true})
+}
+function deskArrow(e){
+ const keys=deskAllowed(),i=keys.indexOf(deskCurrent()),n=keys.length
+ const next={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key]
+ if(Number.isInteger(next)){e.preventDefault();deskTab(keys[next])}
+}
+function deskFrame(page,body){return `<div class="canonical-market-page desk" data-canonical-page="${page}">${body}</div>`}
+function deskLink(f,text,cls='',keep=false){return `<button class="${cls}" data-f="${deskEscape(JSON.stringify(f))}" onclick="deskOpen(JSON.parse(this.dataset.f),${keep})">${text}</button>`}
+function deskHead(fixed){
+ const E=deskEscape,f=marketFilters(),parents=[],name=f.estate||activeSub||f.corridor||f.lga||f.state||'Australia'
+ const row=activeSub&&coverageRoster().find(o=>o.state===cState&&o.suburb===activeSub)
+ const area=f.corridor||row?.corridor
+ if(f.state||fixed)parents.push(deskLink({},'Australia'))
+ if(f.state&&(name!==cState||fixed))parents.push(deskLink({state:cState},E(cState)))
+ if(area&&area!=='Unknown'&&(activeSub||fixed))parents.push(deskLink({state:cState,corridor:area},E(area)))
+ if(activeSub&&(f.estate||fixed))parents.push(deskLink({state:cState,suburb:activeSub},E(activeSub)))
+ const crumbs=parents.length?`<nav class="macro-breadcrumb">${parents.join('<span> / </span>')}</nav>`:''
+ const states=!activeSub&&!f.corridor&&!f.lga?`<div class="ds-states">${[null,...R.stateList.filter(s=>s&&s!=='Unknown')].map(s=>`<button aria-pressed="${s===cState}" onclick="setStateFilter(${s?"'"+E(s)+"'":null})">${E(s||'All')}</button>`).join('')}</div>`:''
+ return `<header class="macro-head ds-head"><div>${crumbs}<h1>${E(fixed||name)}${!fixed&&activeSub&&!f.estate?'<small>'+E(cState)+' '+E(row?.postcode)+'</small>':''}</h1></div>${states}<div class="ds-audit"><button onclick="marketOpenCoverage(marketFilters())">${coverageAudit().valid?'Incomplete history':'Coverage unverified'} ↗</button>${f.source?'<button onclick="marketSetFilter(\'source\',null)">'+E(f.source)+' ×</button>':''}</div></header>`
+}
+function deskAdvanced(page){
+ return `<div class="ds-foot"><button onclick="deskRead('filters')">Source &amp; filters</button>${deskRoutes.includes(page)?'<button onclick="deskRead(\'history\')">Price history &amp; incentives</button><button onclick="deskRead(\'benchmark\')">Benchmarks &amp; methods</button>':''}<button onclick="marketOpenCoverage(marketFilters())">Data coverage ↗</button></div>`
+}
+function deskRead(key){
+ const old=navSnapshot();if(!marketUi.deskTab?.startsWith('read-'))marketUi.readFrom=marketUi.deskTab;marketUi.deskTab='read-'+key;commitNavChange(old);render()
+}
+function deskNotes(page,cell,key){
+ let body=''
+ if(key==='filters')body=marketControls(page)+'<p>Period and history apply to the detailed analysis. Monthly summaries always use closed months.</p>'+['listing','sold','both'].map((m,i)=>`<button class="ds-action" aria-pressed="${viewMode===m}" onclick="setView('${m}')">${['For sale','Sold','Both'][i]}</button>`).join('')
+ else if(cell&&key==='history')body='<div class="market-grid">'+marketTrend(cell,'Price history','medPrice',{asking:true})+marketTrend(cell,'Lot size history','medSize')+marketDensity(cell)+marketDistribution(marketData(cell),'priceDist','Price distribution')+'</div>'+marketTitleAndIncentives(cell)+marketCapitalGrowth(cell)
+ else if(cell)body=marketSummary(cell)+marketBenchmarkStatus(cell)+marketMacroDemand(cell)+marketHealth(cell)+renderAskingSoldComparison(activeSub?'suburb':'pricing',marketComparisonContext(marketFilters()))
+ return deskFrame(page,`<button class="ds-action" onclick="marketUi.deskTab=marketUi.readFrom||null;render()">← Back</button><h1>${deskEscape(marketMacroLabel())} · ${({filters:'Source & filters',benchmark:'Benchmarks',history:'History'})[key]}</h1>${body}${deskAdvanced(page)}`)
+}
+function deskCompareNotes(rows){return '<div class="ds-foot">'+rows.map(o=>`<button data-f="${deskEscape(JSON.stringify(o.filters))}" onclick="marketOpenCoverage(JSON.parse(this.dataset.f))">${deskEscape(o.name)} coverage ↗</button>`).join('')+'</div>'}
+function deskChart(config){
+ const {datasets:d}=config.data,opt=config.options
+ opt.plugins.legend.display=d.length>1
+ opt.plugins.tooltip.backgroundColor='#1a2136';opt.plugins.tooltip.padding=12
+ for(const [i,s] of d.entries()){
+ const bar=(s.type||config.type)==='bar'
+ s.borderWidth=bar?0:2.8;s.borderRadius=bar?6:0;s.pointRadius=bar?0:2.5;s.pointHoverRadius=5
+ if(!bar){
+ s.pointBackgroundColor=s.borderColor;s.cubicInterpolationMode='monotone'
+ if(d.length===1){s.fill='origin';s.backgroundColor=ctx=>{
+ const {chartArea:a,ctx:c}=ctx.chart
+ if(!a)return 'transparent'
+ const g=c.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,s.borderColor+'38');g.addColorStop(1,s.borderColor+'02');return g
+ }}
+ }
+ }
+}
+const deskMetrics={medPrice:['Median sold price','#5248da','per lot'],medRate:['Sold rate / m²','#097fb4','median · reported area'],count:['Recorded sales','#008777','including resales']}
+function deskOverview(cell){
+ const month=rlpDate(rlpMonth(marketAsOf(),0),true),points=rlpMonths(cell,marketAsOf()),metric=marketUi.deskMetric||'medRate'
+ const cards=Object.entries(deskMetrics).map(([k,[title,c,note]])=>{
+ const v=rlpMetric(points[12],k)
+ return `<button style="--tone:${c}" class="ds-kpi" aria-controls="ds-focus" aria-pressed="${metric===k}" onclick="marketUi.deskMetric='${k}';render();document.querySelector('.ds-kpi[aria-pressed=true]').focus({preventScroll:true})"><span>${title}</span><strong>${k==='count'?jrNumber(v):rlpMoney(v)}</strong><small>${month} · ${v==null?'Insufficient data':note}</small>${rlpSpark(points,k,marketAsOf())}<span class="ds-deltas">${[1,3,12].map(n=>`<span>${n}m ${rlpPct(v,rlpMetric(points[12-n],k))}</span>`).join('')}</span></button>`
+ }).join('')
+ const chart=jrTrend([{cell,name:deskMetrics[metric][0]}],metric,deskMetrics[metric][0],'Monthly · all lot sizes')
+ const dim=!cState?'state':activeSub?'estate':marketUi.corridor||marketUi.lga?'suburb':'corridor'
+ const right=marketUi.estate?deskInventory(cell):deskRank(cell,dim)
+ return `<div class="rv-executive"><section class="ds-cards rv-pulse">${cards}</section><div class="ds-main"><div class="ds-hero" id="ds-focus">${jrPeriod()}${chart}</div>${right}</div><p class="ds-hint">Changes compare ${month} with 1, 3 and 12 months earlier. Missing sales can look like a slowdown. A dash means there isn’t enough evidence.</p></div>`
+}
+function deskInventory(cell){
+ const t=marketData(cell,'listing').totals
+ return `<article class="ds-box"><h2>Available lots</h2>${jrStats(jrKey('Active',jrNumber(t.listings),'Listed lots'),jrKey('Asking',rlpMoney(t.med_price),'Median per lot'),jrKey('Rate',rlpMoney(t.med_rate),'Asking per m²'))}</article>`
+}
+function deskRank(cell,dim){
+ const estate=dim==='estate',key=estate?'listings':'sold_12m',title={estate:'Estates',corridor:'Growth areas',state:'States & territories',suburb:'Suburbs'}[dim]
+ const rows=dim==='state'?R.stateList.map(state=>({state,...marketData(marketResolveScope({state,source:marketUi.source}),'listing').totals})):marketGroupRows(cell,dim,'listing')
+ const list=rows.filter(r=>r[dim]&&r[dim]!=='Unknown'&&Number.isFinite(r[key])).sort((a,b)=>b[key]-a[key]).slice(0,8)
+ const max=Math.max(1,list[0]?.[key]||0)
+ return `<article class="ds-box ds-rank"><h2>${title}</h2><p>${estate?'Active listings':'Recorded sales · 12 months'}</p>${list.map(r=>{
+ const f={state:r.state||cState,[dim]:r[dim],...(estate?{suburb:activeSub}:{})}
+ const content=`<span>${deskEscape(r[dim])}</span><i><em style="width:${100*r[key]/max}%"></em></i><b>${jrNumber(r[key])}</b> ›`
+ return deskLink(f,content,'ds-rank-link')
+ }).join('')||'<p>No named groups with evidence in this market.</p>'}</article>`
+}
+function deskGrid(head,fields,items){
+ return `<div class="ds-scroll" role="region" aria-label="${deskEscape(head)}" tabindex="0"><table class="ds-table"><thead><tr>${fields.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${items.map(row=>'<tr>'+row.map((x,i)=>i?`<td data-label="${fields[i]}">${x}</td>`:`<th scope="row">${x}</th>`).join('')+'</tr>').join('')}</tbody></table></div>`
+}
+function deskList(rows,dim,title,note,limit=Infinity){
+ const estate=dim==='estate',max=Math.max(1,...rows.map(r=>r.sold_12m||0))
+ const grid=rows.slice(0,limit).map(r=>{
+ const state=r.state||cState,f={state,[dim]:r[dim],...(estate?{suburb:activeSub}:{})}
+ const name=deskEscape(r[dim])+(!cState&&state?' · '+deskEscape(state):'')
+ const current=dim==='suburb'&&activeSub===r.suburb&&state===cState
+ const link=current?'<span class="ds-current">'+name+' •</span>':deskLink(f,name+' ›','ds-place')
+ const vol=jrNumber(r.sold_12m)
+ return [link,`<span class="ds-vol"><i><em style="width:${100*(r.sold_12m||0)/max}%"></em></i>${vol}</span>`,rlpMoney(r.sold_90d_median_rate),rlpMoney(r.sold_90d_median),jrNumber(r.listings),rlpMoney(r.med_rate),rlpMoney(r.med_price)]
+ })
+ return deskHighlights(rows,dim)+`<section class="ds-box"><h2>${title}</h2><p>${deskEscape(note)}</p>${grid.length?deskGrid(title,[{estate:'Estate',suburb:'Suburb',corridor:'Growth area'}[dim],'Sales · 12m','Sold $/m² · 90d','Sold price · 90d','For sale','Asking $/m²','Asking price'],grid):'<p>No named groups in this selection.</p>'}<p>Median prices and rates across all lot sizes. Asking prices are at the snapshot. A dash means insufficient evidence.</p></section>`
+}
+function deskEstates(cell){
+ const all=marketGroupRows(cell,'estate','listing'),rows=all.filter(r=>r.estate&&r.estate!=='Unknown').sort((a,b)=>b.listings-a.listings),u=all.find(r=>r.estate==='Unknown')
+ return deskList(rows,'estate','Estates in '+deskEscape(activeSub),'Ordered by lots for sale. Choose a name to open that estate.')+(u?`<p class="ds-hint">No estate recorded for ${jrNumber(u.listings)} active listings and ${jrNumber(u.sold_12m)} sales over 12 months. These stay in the suburb totals.</p>`:'')
+}
+function deskNearby(cell){
+ const rows=marketGroupRows(marketResolveScope({state:cState,source:marketUi.source}),'suburb','listing')
+ const roster=coverageRoster().filter(r=>r.state===cState),current=rows.find(r=>r.suburb===activeSub)
+ if(!current)return '<p class="ds-hint">No comparable state data for this suburb and source.</p>'
+ const known=x=>x&&x!=='Unknown'
+ const pc=name=>Number(roster.find(r=>r.suburb===name)?.postcode)||null
+ const d=r=>pc(activeSub)&&pc(r.suburb)?Math.abs(pc(activeSub)-pc(r.suburb)):Infinity
+ const peers=rows.filter(r=>r.suburb!==activeSub&&known(r.suburb)&&r.state===cState&&((known(current.corridor)&&current.corridor===r.corridor)||(known(current.lga)&&current.lga===r.lga)))
+ .sort((a,b)=>Number(!!(b.sold_90d_median_rate||b.med_rate))-Number(!!(a.sold_90d_median_rate||a.med_rate))||Number(b.lga===current.lga)-Number(a.lga===current.lga)||d(a)-d(b)||a.suburb.localeCompare(b.suburb))
+ return deskList([current,...peers],'suburb','Nearby suburbs',peers.length?'Same growth area or council. Published rates first, then council and postcode similarity. This is an approximate comparison, not distance.':'No other published suburb in the same council or growth area. Use Compare markets to select alternatives.')
+}
+function deskSizes(cell){
+ const payload=askingSoldPayload(),f=cell.filters,days=marketUi.macroWindow,E=deskEscape
+ const match=(x,y)=>['state','suburb','corridor','lga','estate','source'].every(k=>(x[k]??null)===(y[k]??null))
+ const inputs=askingSoldCells(payload).filter(x=>x.periodDays===days&&match(x,f))
+ const bands=[...new Set(inputs.map(x=>x.bandMin))].sort((a,b)=>a-b)
+ // A rejected pair never gets a gap. Only use separately published side rates after checking the policy, dates, counts and side reason.
+ const values=bands.map(b=>{
+ const {cell:x,cohort:c}=marketMacroCohort(inputs,payload,f,b,days)
+ if(!x||!c||!c.basis.valid||c.asOf!==marketAsOf()||c.to!==c.asOf||!c.from||(Date.parse(c.to)-Date.parse(c.from))/86400000!==days-1)return null
+ const side=k=>x.reason?.comparison==='insufficient-comparable-evidence'?askingSoldRate(x,k,c.minSamples,null):c[k]
+ return {b,sold:side('sold'),asking:side('asking'),gap:c.premiumPct,c}
+ }).filter(x=>x&&(x.sold.count||x.asking.count))
+ const max=Math.max(1,...values.map(x=>x.sold.count||0))
+ const grid=values.map(({b,sold,asking,gap})=>[
+ `<button aria-pressed="${b===marketUi.macroBand}" class="ds-place" onclick="marketMacroDemandSelection('band',${b})">${b}–${b+49} m²</button>`,
+ `<span class="ds-vol"><i><em style="width:${100*(sold.count||0)/max}%"></em></i>${jrNumber(sold.count)}</span>`,
+ rlpMoney(sold.rate),jrNumber(asking.count),rlpMoney(asking.rate),gap==null?'—':jrNumber(gap)+'%'])
+ const control=`<div class="jr-range" aria-label="Sales window">${[30,90,180,365].map(d=>`<button aria-pressed="${days===d}" onclick="marketMacroDemandSelection('window',${d})">${d} days</button>`).join('')}</div>`
+ const basis=values[0]?.c
+ const detail=grid.length?deskGrid('Lot sizes',['Lot size','Sold lots','Sold $/m²','Asking lots','Asking $/m²','Ask vs sold'],grid):'<p>No matched size bands in this period. Try a longer window or a broader market.</p>'
+ return `<div class="ds-chart-controls"><h2>Price by lot size</h2>${control}</div>${deskLotBars(values)}<section class="ds-box ds-lots"><p>${basis?rlpDate(basis.from)+' – '+rlpDate(basis.to)+' · '+E(basis.basis.dateLabel)+' · '+E(basis.basis.askingLabel)+' at snapshot. ':''}Distinct priced lots. Each median needs five lots. A gap needs both rates.</p>${detail}<p>Rates use reported land area. Net saleable area and estate yield are unverified. Select a band for the estimate below.</p></section>`+rlpRetail(cell,'size')+rlpRetail(cell,'table')
+}
+function deskDirectory(page,cell){
+ const dim=page==='suburb'?'suburb':'corridor'
+ const rows=marketGroupRows(cell,dim,'listing').filter(r=>r[dim]&&r[dim]!=='Unknown').sort((a,b)=>b.sold_12m-a.sold_12m)
+ return deskList(rows,dim,page==='suburb'?'Suburbs by sales':'Growth areas by sales','Choose a market or search by name or postcode.',marketUi.showAll?Infinity:30)+(rows.length>30?`<button class="ds-action" onclick="marketUi.showAll=!marketUi.showAll;render()">${marketUi.showAll?'Show first 30':'All '+rows.length+' markets'}</button>`:'')
+}
+function deskRender(page,cell){
+ const tab=deskCurrent(),E=deskEscape
+ if(marketUi.deskTab?.startsWith('read-'))return deskNotes(page,cell,marketUi.deskTab.slice(5))
+ const directory=(page==='suburb'&&!activeSub)||(page==='corridors'&&!marketUi.corridor&&!marketUi.lga&&!activeSub)
+ const head=deskHead(directory?jrPages[page][0]:null)
+ if(!cell)return deskFrame(page,head+'<p class="ds-hint">No exact data for these filters.</p><button class="ds-action" onclick="deskNav(\'overview\')">All markets</button>'+deskAdvanced(page))
+ if(directory)return deskFrame(page,head+deskDirectory(page,cell)+deskAdvanced(page))
+ const nav=`<div role="tablist" class="ds-tabs" aria-label="Market view" onkeydown="deskArrow(event)">${deskAllowed().map(id=>`<button role="tab" id="dt-${id}" tabindex="${id===tab?0:-1}" aria-selected="${id===tab}" aria-controls="desk-panel" onclick="deskTab('${id}')">${deskTabs[id]}</button>`).join('')}</div>`
+ let body
+ if(tab==='overview')body=marketUi.estate&&!rlpMonths(cell,marketAsOf()).some(p=>rlpMetric(p,'medRate')!=null)?deskInventory(cell)+jrSupply(cell,'velocity'):deskOverview(cell)
+ if(tab==='pricing')body=jrHistory(cell,['medPrice','medRate'])+rlpRetail(cell)+marketAllSizeOverview(cell)
+ if(tab==='velocity')body=jrSupply(cell,'velocity')+'<div class="market-grid">'+marketVolumes(cell)+marketTrend(cell,'Median lot size','medSize')+'</div>'
+ if(tab==='health')body=jrSupply(cell,'health')+'<div class="market-grid">'+marketHealth(cell)+'</div>'
+ if(tab==='sizes')body=deskSizes(cell)
+ if(tab==='estates')body=deskEstates(cell)
+ if(tab==='nearby')body=deskNearby(cell)
+ return deskFrame(page,head+nav+`<section role="tabpanel" id="desk-panel" tabindex="0" aria-labelledby="dt-${tab}">${body}</section>`+deskAdvanced(page))
+}
+
+// The chart and the table always use the same rows. No interpolation for missing price evidence.
+function deskBars(title,caption,items,tone){
+ const list=items.filter(x=>Number.isFinite(x.v)&&x.v>=0)
+ const peak=Math.max(...list.map(x=>x.v),1)
+ if(!list.length)return ''
+ return `<article class="ds-box ds-bars" style="--tone:${tone}"><h2>${title}</h2><p>${caption}</p>${list.slice(0,6).map(x=>`<div><span>${x.dest?deskLink(x.dest,deskEscape(x.name),'ds-bar-label'):deskEscape(x.name)}</span><i><em style="width:${100*x.v/peak}%"></em></i><b>${x.money?rlpMoney(x.v):jrNumber(x.v)}</b></div>`).join('')}</article>`
+}
+function deskHighlights(rows,dim){
+ const estate=dim==='estate',field=estate?'listings':'sold_12m'
+ const list=(key,money=false)=>rows.map(r=>({dest:{state:r.state||cState,[dim]:r[dim],...(estate?{suburb:activeSub}:{})},name:r[dim]+(!cState&&r.state?' · '+r.state:''),v:r[key],money})).filter(v=>v.v>0).sort((a,b)=>b.v-a.v)
+ const sale=list('sold_90d_median_rate',true),ask=list('med_rate',true),useSales=sale.length>1||!ask.length
+ const bars=deskBars(estate?'Lots for sale':'Recorded sales',estate?'Most active listings · snapshot':'Most transactions · 12 months',list(field),'#008b7a')+(Math.max(sale.length,ask.length)<2?estate?'':deskBars('Lots for sale','Active listings · snapshot',list('listings'),'#6853d6'):deskBars(useSales?'Sold rate / m²':'Asking rate / m²',useSales?'Highest medians · 90 days':'Highest medians · snapshot',useSales?sale:ask,useSales?'#117cb5':'#6853d6'))
+ return bars?'<div class="ds-highlights">'+bars+'</div>':''
+}
+function deskSide(c,side){
+ if(!c)return null
+ const pair=askingSoldCohort(c,askingSoldPayload())
+ if(pair.asOf!==marketAsOf()||!pair.basis.valid||pair.to!==pair.asOf||!pair.from||(Date.parse(pair.to)-Date.parse(pair.from))/86400000!==c.periodDays-1)return null
+ return c.reason?.comparison==='insufficient-comparable-evidence'?askingSoldRate(c,side,pair.minSamples,null):pair[side]
+}
+function deskLotBars(rows){
+ const rank=rows.slice().sort((a,b)=>b.sold.count-a.sold.count||a.b-b.b)
+ const subjects=rank.filter(r=>r.sold.count>0).slice(0,6).sort((a,b)=>a.b-b.b)
+ const vals=subjects.map(r=>({name:r.b+'–'+(r.b+49)+' m²',v:r.sold.count}))
+ const rates=subjects.map(r=>({name:r.b+'–'+(r.b+49)+' m²',v:r.sold.rate,money:true}))
+ const first=deskBars('Lots sold by size','Up to six leading bands · distinct priced lots',vals,'#008b7a')
+ const second=deskBars('Sold rate / m²','Medians for the leading bands with enough sales',rates,'#117cb5')
+ return first?'<div class="ds-highlights">'+first+second+'</div>':''
+}
+
+const jrColours=['#574bd4','#008579','#cf6125','#1668ce','#b43771','#836113']
 function jrOptions(){
  const rows=coverageAudit().rows,opts=new Map()
  const add=(state,field,v,context='')=>{
@@ -1480,7 +1916,7 @@ function jrChange(i,del=false){
  render()
  document.getElementById('jr-find')?.focus({preventScroll:true})
 }
-function jrOpen(i){
+function jrOpen(i){marketUi.deskTab=null;
  const o=jrOptions()[i],before=navSnapshot(),f=o.filters
  cState=f.state||null;setActiveSuburbName(f.suburb||null,cState)
  Object.assign(marketUi,{lga:f.lga||null,corridor:f.corridor||null,estate:null})
@@ -1520,7 +1956,7 @@ function jrCompare(){
  const controls='<div class="jr-area">'+(arr.length<6?'<div class="jr-search"><input type="search" aria-label="Add a market" id="jr-find" oninput="jrSearch(this.value)" onkeydown="if(event.key===\'Escape\')this.nextElementSibling.hidden=true" placeholder="Add suburb, area, postcode or state…"><div id="jr-options" hidden></div></div>':'<span>Six markets selected. Remove one to add another.</span>')+(here>=0&&!arr.includes(here)&&arr.length<6?'<button onclick="jrChange('+here+')">+ '+E(opts[here].name)+'</button>':'')+'<button class="jr-clear" onclick="marketUi.jrChoice=[];render();document.getElementById(\'jr-find\').focus()">Clear</button></div>'
  const chips='<div class="jr-tags">'+rows.map(o=>'<div style="--place:'+jrColours[o.j]+'"><button onclick="jrOpen('+o.i+')">'+E(o.name)+'<small>'+E(o.caption)+'</small></button><button aria-label="Remove '+E(o.name)+'" onclick="jrChange('+o.i+',true)">×</button></div>').join('')+'</div>'
  return '<div class="jr-line"><h1>Compare markets</h1><div class="jr-range"><button aria-pressed="'+!isQ+'" onclick="marketUi.jrQuarter=false;render()">Monthly</button><button aria-pressed="'+isQ+'" onclick="marketUi.jrQuarter=true;render()">Quarterly</button></div></div>'+controls+chips+
- (rows.length?jrLine(isQ?last.slice(-2)+' '+last.slice(0,4):last,'Change vs previous '+period+' · '+E(marketUi.source||'all sources'))+'<div class="jr-trio">'+bar('medRate','Sold $/m²')+bar('count','Recorded sales')+bar('medPrice','Median lot price')+'</div><p class="jr-note">Reported lot area only. Verified NSA is unavailable. A dash means insufficient evidence or no valid comparison. Sales history is incomplete. Select a name to explore the market.</p><div class="market-grid">'+chart('medRate','Rate per m²')+chart('count','Sales velocity')+chart('medPrice','Median lot price')+marketChart('Months of stock','Active lots ÷ trailing monthly sales pace',rows.map(o=>o.name),[{label:'Months',data:rows.map(o=>marketData(o.cell,'listing').totals?.months_stock??null)}],'bar')+'</div>'+rows.map(o=>jrFold(E(o.name)+' · coverage and market totals',marketCoverageCue(o.filters)+(o.cell?marketSummary(o.cell):'<p>No matching aggregate for this market and source.</p>'))).join('')+jrFold('Detailed comparison by period',jrComparisonDetail(rows)):'<p class="jr-note">Search above to compare up to six markets.</p>')+jrFold('Source and detailed history',marketControls('compare'))
+ (rows.length?jrLine(isQ?last.slice(-2)+' '+last.slice(0,4):last,'Change vs previous '+period+' · '+E(marketUi.source||'all sources'))+'<div class="jr-trio">'+bar('medRate','Sold $/m²')+bar('count','Recorded sales')+bar('medPrice','Median lot price')+'</div><p class="jr-note">Reported lot area only. Verified NSA is unavailable. A dash means insufficient evidence or no valid comparison. Sales history is incomplete. Select a name to explore the market.</p><div class="market-grid">'+chart('medRate','Rate per m²')+chart('count','Sales velocity')+chart('medPrice','Median lot price')+marketChart('Months of stock','Active lots ÷ trailing monthly sales pace',rows.map(o=>o.name),[{label:'Months',data:rows.map(o=>marketData(o.cell,'listing').totals?.months_stock??null)}],'bar')+'</div>'+deskCompareNotes(rows):'<p class="jr-note">Search above to compare up to six markets.</p>')+deskAdvanced('compare')
 }
 
 function jrComparisonDetail(items){
@@ -1529,6 +1965,8 @@ function jrComparisonDetail(items){
  return '<div class="market-grid">'+[['medPrice','Sold price'],['medRate','Sold rate per m²'],['count','Recorded sales']].map(([key,label])=>marketChart(label,'Closed '+q+'s',labels,items.map(i=>({label:i.name,_currency:key!=='count',data:labels.map(k=>marketValue(marketPoints(i.cell,'sold').find(p=>(p.m||p.q)===k),key))})),key==='count'?'bar':'line')).join('')+'</div>'
 }
 function jrWrap(page,cell,body){
+ if(page==='compare')return deskFrame(page,body);
+ if(page==='registry')return deskFrame(page,deskHead('Lot registry')+body+deskAdvanced(page));
  const f=marketFilters(),E=askingSoldEscape
  let lead='',rest='',title=jrPages[page][0]
  if(page==='compare')return '<div class="fi canonical-market-page" data-canonical-page="compare">'+body+jrMove('pricing')+jrMove('coverage')+'</div>'
@@ -1581,7 +2019,7 @@ let activeSub=null; // currently selected suburb name (null = show all)
 let navBackStack=[],navForwardStack=[];
 
 function navSnapshot(){
-  return {pg,cState,viewMode,activeSub,searchTerm,market:typeof marketUi==='undefined'?null:Object.fromEntries(['corridor','lga','estate','source','period','history','macroBand','macroWindow','macroPeer','macroMetric','retailArea'].map(k=>[k,marketUi[k]])),coverage:typeof coverageUi==='undefined'?null:{...coverageUi}};
+  return {pg,cState,viewMode,activeSub,searchTerm,market:typeof marketUi==='undefined'?null:Object.fromEntries(['corridor','lga','estate','source','period','history','macroBand','macroWindow','macroPeer','macroMetric','retailArea','deskTab','deskMetric','jrMonths'].map(k=>[k,marketUi[k]])),coverage:typeof coverageUi==='undefined'?null:{...coverageUi}};
 }
 const PUBLIC_BUILD_REFRESH_STATE_KEY='grange.rlp.buildRefreshState.v1';
 const PUBLIC_BUILD_REFRESH_TARGET_KEY='grange.rlp.buildRefreshTarget.v1';
@@ -1716,7 +2154,7 @@ function syncViewToggle(){
 function syncNavigationChrome(){
   document.querySelectorAll('.text-nav-i').forEach(el=>{
     const id=el.dataset.id;
-    const a=id===pg;
+    const a=id===deskSection();
     el.classList.toggle('ac',a);if(a)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
     el.style.fontWeight=a?600:450;
     el.style.color=a?'var(--ink)':'var(--ink-mute)';
@@ -1728,7 +2166,7 @@ function syncNavigationChrome(){
   const pgTitle=document.getElementById('pgTitle');
   if(pgTitle&&title)pgTitle.textContent=title.label;
   const inp=document.getElementById('srcIn');
-  if(inp)inp.value=activeSub||'';
+  if(inp)inp.value='';
   renderPills();
   syncViewToggle();
   renderSubBadge();
@@ -2209,8 +2647,9 @@ function navShortLabel(label){
     if (!groups[sec]) return;
     html += `<div style="font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:0.18em;font-weight:600;margin:${i===0?'0':'22px'} 0 8px;padding:0 12px">${sec}</div>`;
     for (const p of groups[sec]) {
+      if(['pricing','velocity','health'].includes(p.id))continue;
       const active = p.id === pg;
-      html += `<a href="#" onclick="go('${p.id}');return false" class="text-nav-i ${active?'ac':''}" data-id="${p.id}" style="display:flex;align-items:center;gap:10px;padding:8px 12px;margin-bottom:1px;font-size:13px;font-weight:${active?600:450};color:${active?'var(--ink)':'var(--ink-mute)'};text-decoration:none;border-radius:6px;background:${active?'var(--rule-soft)':'transparent'};transition:all .15s" onmouseover="if(!this.classList.contains('ac')){this.style.color='var(--ink)';this.style.background='var(--rule-soft)'}" onmouseout="if(!this.classList.contains('ac')){this.style.color='var(--ink-mute)';this.style.background='transparent'}">
+      html += `<a href="#" onclick="deskNav('${p.id}');return false" class="text-nav-i ${active?'ac':''}" data-id="${p.id}" style="display:flex;align-items:center;gap:10px;padding:8px 12px;margin-bottom:1px;font-size:13px;font-weight:${active?600:450};color:${active?'var(--ink)':'var(--ink-mute)'};text-decoration:none;border-radius:6px;background:${active?'var(--rule-soft)':'transparent'};transition:all .15s" onmouseover="if(!this.classList.contains('ac')){this.style.color='var(--ink)';this.style.background='var(--rule-soft)'}" onmouseout="if(!this.classList.contains('ac')){this.style.color='var(--ink-mute)';this.style.background='transparent'}">
         <span class="material-symbols-outlined" style="font-size:18px;font-variation-settings:'FILL' ${active?1:0},'wght' ${active?500:350}">${p.icon}</span>
         <span>${p.label}</span>
       </a>`;
@@ -2223,7 +2662,7 @@ function go(p){
   if(!pages.find(x=>x.id===p))return;
   const before=navSnapshot();
   if(p==='coverage'&&canonicalMarketEnabled()){marketOpenCoverage(marketFilters());return;}
-  pg=p;
+  marketUi.deskTab=null;pg=p;
   commitNavChange(before);
   syncNavigationChrome();
   render();
@@ -2701,12 +3140,12 @@ function getSubList(){
   return _subCache;
 }
 
-function onSearchInput(val){
+function onSearchInput(val){if(canonicalMarketEnabled()){deskSearch(val);return}
   searchTerm=val.toLowerCase();
   if(!val.trim()){activeSub=null;renderSubBadge();hideAC();render();return;}
   showAC();
 }
-function showAC(){
+function showAC(){if(canonicalMarketEnabled()){deskSearch(document.getElementById('srcIn').value);return}
   const val=(document.getElementById('srcIn')?.value||'').trim().toLowerCase();
   const drop=document.getElementById('acDrop');
   if(!drop||!val||val.length<1){hideAC();return;}
@@ -2727,7 +3166,7 @@ function highlightAC(){
   document.querySelectorAll('.ac-item').forEach((el,i)=>{el.style.background=i===acIdx?'#f0e6f6':'';});
 }
 function pickAC(name,state){hideAC();openSuburb(name,'suburb',state);}
-function onSearchKey(e){
+function onSearchKey(e){if(canonicalMarketEnabled()){deskSearchKey(e);return}
   const items=document.querySelectorAll('.ac-item');
   if(!items.length){if(e.key==='Enter')onSearchCommit();return;}
   if(e.key==='ArrowDown'){e.preventDefault();acIdx=Math.min(acIdx+1,items.length-1);highlightAC();}
@@ -4306,7 +4745,7 @@ function marketRestoreDisclosures(content,snapshot,page){
 }
 function marketNavigationKey(page){
   const filters=marketFilters();
-  return JSON.stringify([page,...['state','suburb','corridor','lga','estate','source'].map(key=>filters[key]??null)]);
+  return JSON.stringify([page,marketUi.deskTab,...['state','suburb','corridor','lga','estate','source'].map(key=>filters[key]??null)]);
 }
 function marketRestoreNavigationScroll(main,key,previousTop){
   if(!main)return;
@@ -4387,6 +4826,7 @@ function marketChart(title,subtitle,labels,datasets,type,options){
   config.options.plugins.legend.labels={color:'#314942',font:{family:'Geist,Arial',size:12},usePointStyle:true,pointStyle:'circle',boxWidth:8,boxHeight:8,padding:12};
   if(sc.x){sc.x.ticks={...sc.x.ticks,autoSkip:true,maxTicksLimit:innerWidth<650?4:8,font:{size:12},maxRotation:25,color:'#53665f'};sc.x.grid={display:false}}
   if(sc.y){sc.y.grid={color:'#e5ebe8'};sc.y.ticks={...sc.y.ticks,font:{size:12},color:'#53665f',maxTicksLimit:6,callback:v=>(ds.every(d=>d._currency)?'$':'')+Number(v).toLocaleString('en-AU',{notation:'compact',maximumFractionDigits:2})}}
+  deskChart(config);
   const hasData=ds.some(s=>s.data.some(v=>v!=null));
   if(hasData)window._pendingCharts.push({key:id,canvasId:id,config});
   const table='<details class="market-chart-values"><summary>Read exact chart values</summary><div class="market-table-wrap"><table><thead><tr><th scope="col">Period / group</th>'+ds.map(s=>'<th scope="col">'+E(s.label)+'</th>').join('')+'</tr></thead><tbody>'+labels.map((label,i)=>'<tr><th scope="row">'+E(label)+'</th>'+ds.map(s=>'<td>'+E(marketNumber(s.data[i],s._currency?'$':'',s._unit||''))+(s._counts?'<br>'+E(s._counts[i])+' '+E(s._countLabel||'events / observations'):'')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>';
@@ -4412,6 +4852,7 @@ function marketGroupTable(cell,dimension,title,mode){
   return marketCard(title||'Market ledger',marketModeLabel()+' · aggregate cohorts; Unknown geography retained',table+'<p>'+rows.length+' of '+all.length+' groups · <button onclick="marketUi.showAll=!marketUi.showAll;render()">'+(marketUi.showAll?'Show first 30':'Show all')+'</button> · <label>Sort <select aria-label="Sort aggregate ledger" onchange="marketSetFilter(\'sort\',this.value)">'+['listings','sold_12m','med_rate','med_price','suburb'].map(k=>'<option value="'+k+'"'+(marketUi.sort===k?' selected':'')+'>'+E(k.replace(/_/g,' '))+'</option>').join('')+'</select></label></p>');
 }
 function marketOpenGroup(dimension,value,state){
+  if(dimension==='estate'&&activeSub&&value&&value!=='Unknown'){deskEstate(value);return}
   if(['suburb','corridor','lga'].includes(dimension)&&value&&value!=='Unknown'){jrPlace({field:dimension,state:state==='undefined'||state==='null'?null:state,place:value});return;}
   marketSetFilter(dimension,value);
 }
@@ -4470,7 +4911,7 @@ function marketCapitalGrowth(cell){
   return marketCard('Capital Growth','Actual achieved annual cohorts in this exact scope · no annual median recombination',chips)
     +'<div class="market-grid">'+marketChart('Escalation · median $/m² by year','Each point is the actual annual median of eligible individual rates',years,[{label:'Median achieved $/m²',data:rates,_counts:counts,_currency:true}],'line')
     +marketChart('Year-on-year rise & fall','Percentage change between consecutive actual annual medians; missing years remain empty',years,[{label:'Annual rate change',data:rates.map((v,i)=>i>0&&v!=null&&rates[i-1]>0?(v/rates[i-1]-1)*100:null),_unit:'%'}],'bar')
-    +marketChart('Lot-size compression vs NSA rate','Annual achieved median area and rate · separate axes',years,[{label:'Median lot size',data:sizes,_unit:' m²',yAxisID:'y'},{label:'Median $/m²',data:rates,_currency:true,yAxisID:'yRate'}],'line',{scales:{x:{},y:{position:'left'},yRate:{position:'right',grid:{drawOnChartArea:false}}}})
+    +marketChart('Lot size and reported sold rate','Annual achieved median area and rate · separate axes',years,[{label:'Median lot size',data:sizes,_unit:' m²',yAxisID:'y'},{label:'Median $/m²',data:rates,_currency:true,yAxisID:'yRate'}],'line',{scales:{x:{},y:{position:'left'},yRate:{position:'right',grid:{drawOnChartArea:false}}}})
     +marketChart('Annual Median Lot Price','Actual achieved values, without assumed GST removal',years,[{label:'Median lot price',data:prices,_counts:counts,_currency:true}],'line')+'</div>';
 }
 function marketNeighbours(){
@@ -4846,6 +5287,7 @@ function marketMacroDemand(cell){
   return marketCard('Lot size, land rate and demand','High $/m² alone does not establish demand for smaller lots',controls+chart+'<h3>Same size and window: selected market, state and peer</h3><p>'+band+'–'+(band+49)+' m² · '+windowDays+' days · '+E(selected.cohort?.from||'unavailable start')+' to '+E(selected.cohort?.to||'unavailable end')+' · '+E(f.source||'all supplied sources')+'</p><div class="market-table-wrap"><table class="macro-cohort-table"><thead><tr><th>Exact cohort</th><th>Current asking $/m²</th><th>Achieved $/m²</th><th>Distinct priced properties sold</th><th>Evidence</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="macro-note">The denominator is reported individual lot area, not net saleable estate area. Counts are distinct priced properties sold in the selected window, not monthly sale events or absorption. At least '+minSamples+' distinct usable properties are required for rates. Sparse or missing evidence stays unavailable; observed source coverage is incomplete. No best lot mix or development yield is inferred.</p>');
 }
 function marketMacroDrill(dimension,value,state){
+ marketUi.deskTab=null
   const before=navSnapshot();
   if(dimension==='state'){
     if(!marketUi.source){setStateFilter(value);return;}
@@ -4890,7 +5332,7 @@ function marketAllSizeOverview(cell){
   const rows=bands.map(band=>({band,...marketMacroCohort(scopeCells,payload,f,band,windowDays)}));
   const valid=r=>r.cell&&r.cohort?.asOf===marketAsOf()&&r.cohort.to===r.cohort.asOf&&askingSoldBasis(r.cell,payload).valid&&((Date.parse(r.cohort.to)-Date.parse(r.cohort.from))/86400000===windowDays-1);
   const reference=rows.find(valid),aligned=r=>valid(r)&&reference&&['asOf','from','to'].every(k=>r.cohort[k]===reference.cohort[k])&&['asking','sold','date','dateLabel'].every(k=>r.cohort.basis[k]===reference.cohort.basis[k]);
-  const demand=marketChart('Which lot sizes are selling?','All supplied size bands · last 90 days · distinct priced properties, not transaction velocity',rows.map(r=>r.band+'–'+(r.band+49)+' m²'),[{type:'bar',label:'Distinct priced properties sold',data:rows.map(r=>aligned(r)?askingSoldCount(r.cell.soldCount):null),backgroundColor:'#48645699',borderColor:'#486456',yAxisID:'y'},{type:'line',label:'Median achieved $/m²',data:rows.map(r=>aligned(r)?r.cohort.sold.rate:null),_currency:true,_unit:' /m²',borderColor:'#513561',yAxisID:'yRate'}],'bar',{scales:{x:{grid:{display:false},ticks:{font:{size:12},maxRotation:45,maxTicksLimit:10}},y:{beginAtZero:true,title:{display:true,text:'Distinct priced properties'},ticks:{precision:0,font:{size:12}}},yRate:{position:'right',title:{display:true,text:'Reported sale $/m²'},grid:{drawOnChartArea:false},ticks:{font:{size:12}}}}});
+  const demand=marketChart('Which lot sizes are selling?','All supplied size bands · last 90 days · distinct priced properties, not transaction velocity',rows.map(r=>r.band+'–'+(r.band+49)+' m²'),[{type:'bar',label:'Distinct priced properties sold',data:rows.map(r=>aligned(r)?askingSoldCount(r.cell.soldCount):null),backgroundColor:'#48645699',borderColor:'#486456',yAxisID:'y'},{type:'line',label:'Median achieved $/m²',data:rows.map(r=>aligned(r)?deskSide(r.cell,'sold')?.rate:null),_currency:true,_unit:' /m²',borderColor:'#513561',yAxisID:'yRate'}],'bar',{scales:{x:{grid:{display:false},ticks:{font:{size:12},maxRotation:45,maxTicksLimit:10}},y:{beginAtZero:true,title:{display:true,text:'Distinct priced properties'},ticks:{precision:0,font:{size:12}}},yRate:{position:'right',title:{display:true,text:'Reported sale $/m²'},grid:{drawOnChartArea:false},ticks:{font:{size:12}}}}});
   return '<section class="whole-market-size-overview" data-all-size-overview="true"><div class="market-grid">'+marketDistribution(marketData(cell,'listing'),'sizeDist','Sizes of land for sale')+demand+'</div><p class="macro-note">The market totals above include all supplied sizes, unpriced lots and unknown-size inventory. The distribution follows the published bins; missing sizes are not guessed. The demand chart shows separate priced-property cohorts and their reported lot-area rates. It does not add them into a new market total or identify an optimal lot mix. Thin rates stay blank.</p></section>';
 }
 // Executive market view. All series and size bands come from published aggregates.
@@ -4982,19 +5424,19 @@ function rlpRetail(cell,part){
     const identity=marketKey(req);if(seen.has(identity))continue;seen.add(identity);
     const target=marketResolveScope(req);if(!target)continue;
     const points=rlpMonths(target,asOf),point=points[12],sold=rlpMetric(point,'count'),rate=rlpMetric(point,'medRate'),price=rlpMetric(point,'medPrice');
-    const group=match(target),bandRate=group?.cohort?.sold.rate;
+    const group=match(target),bandRate=group?.cell?deskSide(group.cell,'sold')?.rate:null;
     const aligned=marketMacroCohortCompatible(group,current,payload);
     children.push({value,state,sold,rate,price,bandRate,aligned,yoy:rlpPct(rate,rlpMetric(points[0],'medRate'))});
   }
   children.sort((a,b)=>(b.sold??-1)-(a.sold??-1)||a.value.localeCompare(b.value));
   const compare=children.slice(0,marketUi.showAll?children.length:12).map(r=>{
     const link='<button class="rv-open" data-macro-dimension="'+dimension+'" data-macro-value="'+E(r.value)+'" data-macro-state="'+E(r.state)+'" onclick="marketMacroDrill(this.dataset.macroDimension,this.dataset.macroValue,this.dataset.macroState)">'+E(r.value)+' <span aria-hidden="true">›</span></button>';
-    return '<tr><th scope="row">'+link+'</th><td data-label="Sales">'+(r.sold?.toLocaleString('en-AU')??'—')+'</td><td data-label="Sold price">'+rlpMoney(r.price)+'</td><td data-label="Sold $/m²">'+rlpMoney(r.rate)+'</td><td data-label="Rate vs 1y">'+r.yoy+'</td><td data-label="Band $/m²">'+rlpMoney(r.bandRate)+'</td><td data-label="Band vs market">'+rlpPct(r.bandRate,r.aligned?co?.sold.rate:null)+'</td></tr>';
+    return '<tr><th scope="row">'+link+'</th><td data-label="Sales">'+(r.sold?.toLocaleString('en-AU')??'—')+'</td><td data-label="Sold price">'+rlpMoney(r.price)+'</td><td data-label="Sold $/m²">'+rlpMoney(r.rate)+'</td><td data-label="Rate vs 1y">'+r.yoy+'</td><td data-label="Band $/m²">'+rlpMoney(r.bandRate)+'</td><td data-label="Band vs market">'+rlpPct(r.bandRate,r.aligned&&current?.cell?deskSide(current.cell,'sold')?.rate:null)+'</td></tr>';
   }).join('');
   const win=[30,90,180,365].map(n=>'<option value="'+n+'"'+(days===n?' selected':'')+'>'+n+' days</option>').join('');
   const range=band+'–'+(band+49)+' m²',windowStart=asOf?new Date(Date.parse(asOf+'T00:00:00Z')-(days-1)*86400000).toISOString().slice(0,10):null;
   const quote=(side,label)=>{
-    const value=co?.[side],rate=value?.rate;
+    const value=current?.cell?deskSide(current.cell,side):null,rate=value?.rate;
     return '<div><span>'+label+'</span><strong>'+rlpMoney(rate*area)+'</strong><small>'+(rate?rlpMoney(rate)+'/m² · '+value.count.toLocaleString('en-AU')+' priced properties':'Insufficient matched data')+'</small></div>';
   };
   const controls='<div class="rv-controls"><form onsubmit="event.preventDefault();rlpChooseLot(this.elements.area)"><label for="rv-area">Lot size (m²)</label><div><input id="rv-area" type="number" name="area" min="1" max="2000" step="1" required value="'+area+'"><button type="submit">Apply</button></div></form><label>Sales window<select aria-label="Sales window" onchange="marketMacroDemandSelection(\'window\',this.value)">'+win+'</select></label></div>';
@@ -5024,11 +5466,13 @@ function marketMacroOverview(cell){
 }
 // __MACRO_MARKET_HELPERS_END__
 function renderCanonicalMarketPage(page){
+  if(deskRoutes.includes(page))return deskRender(page,marketCurrentScope());
   if(['movers','insights'].includes(page)&&typeof PROT!=='undefined'&&PROT&&!protUnlocked)return '<section class="jr-locked"><h1>'+jrPages[page][0]+'</h1>'+protLockScreen()+jrMove('overview')+'</section>';
   const E=askingSoldEscape,titles={overview:'Market Overview',pricing:'Price Analysis',velocity:'Sales Velocity & Supply',corridors:'Growth Corridor Index',suburb:'Suburb Profile',registry:'Parcel Ledger',health:'Market Health',insights:'Market Insights',movers:'Market Movers',compare:'Market Comparison Tool'};
   const cell=marketCurrentScope(),data=marketData(cell),asking=marketData(cell,'listing'),ts=cell?.ts||marketEmptyTS(),filters=marketFilters();
   const scopeLabel=page==='compare'?'Each card selects its own state and market · source '+(filters.source||'all providers'):[filters.estate,filters.suburb,filters.corridor,filters.lga,filters.state||'All tracked states',filters.source].filter(Boolean).join(' · ');
   let body='';
+  if(['compare','registry'].includes(page)&&marketUi.deskTab==='read-filters')return deskNotes(page,cell,'filters');
   if(page==='compare')body=jrCompare();
   else if(!cell)body='<div class="market-empty" role="status">No exact aggregate matches these filters. Clear a conflicting geography or source filter; broader medians and portal-only rows are not substituted.</div>';
   else if(page==='overview')body=marketMacroOverview(cell);
@@ -7127,7 +7571,7 @@ function cgPanel(cg, scopeLabel){
     +'<div class="grid gap-2" style="grid-template-columns:repeat(auto-fit,minmax(98px,1fr));margin-bottom:var(--gap)">'+chips+'</div>'
     +card('Escalation · median $/m² by year','Bars per year · dashed = trend · grey = under 3 sales',k1,230)
     +card('Year-on-year rise &amp; fall','Green = rising, rust = falling · dashed = trend',k2,190)
-    +card('Lot-size compression vs NSA rate','Brown line = lot size · green line = $/m² · gold bars = median lot $ — smaller lots, higher rate',k3,240)
+    +card('Lot size and reported sold rate','Brown line = lot size · green line = $/m² · gold bars = median lot $ — smaller lots, higher rate',k3,240)
     +'</section>';
 }
 
@@ -8396,7 +8840,7 @@ function render(){
     ?{id:ae.id,start:ae.selectionStart,end:ae.selectionEnd}
     :null;
 
-  document.getElementById('upd').textContent='Snapshot '+rlpDate(marketAsOf()||askingSoldDate(R.built));
+  deskSync();document.getElementById('upd').textContent='Snapshot '+rlpDate(marketAsOf()||askingSoldDate(R.built));
   renderProductionStatus();
   const P={overview:renderOverview,pricing:renderPricing,velocity:renderVelocity,corridors:renderCorridors,suburb:renderSuburb,registry:renderRegistry,health:renderHealth,insights:renderInsights,movers:renderMovers,compare:renderCompare,coverage:renderDataCoverage};
   const content=document.getElementById('content'),openDisclosures=marketCaptureDisclosures(content,pg);

@@ -5,8 +5,8 @@
     "version": 1,
     "html": {
       "name": "index.html",
-      "bytes": 1198075,
-      "sha256": "9bd7024276d49eb1a9077206fd6b5476b81d84d6d9bd93554bf99dd48552e026"
+      "bytes": 1236723,
+      "sha256": "f75023e1e6bff6ac38d19e948f7e082e9025068cee91fda900d03f2501024ab0"
     },
     "snapshot": {
       "name": "rlp-snapshot.json",
