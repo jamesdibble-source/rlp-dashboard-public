@@ -103,8 +103,6 @@ body:not([class*="theme-"]){--bg:#f7f7f5;--canvas:#f7f7f5;--card:#fff;--card-rai
 @media (max-width:1500px){
   #srcIn{width:96px!important}
   #searchWrap{padding-left:10px!important;padding-right:10px!important}
-  #tweaksBtn{padding-left:9px!important;padding-right:9px!important}
-  #tweaksBtn .tweaks-label{display:none}
 }
 @media (max-width:1220px){
   #avatarDot{display:none!important}
@@ -113,7 +111,6 @@ body:not([class*="theme-"]){--bg:#f7f7f5;--canvas:#f7f7f5;--card:#fff;--card-rai
   #topActions{order:3;width:100%;overflow-x:auto;padding-bottom:2px;justify-content:flex-start}
   #searchWrap{flex:0 0 auto}
   #viewToggle{flex:0 0 auto}
-  #tweaksBtn{flex:0 0 auto}
   #content .grid-cols-6{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
 @media (max-width:760px){
@@ -161,7 +158,7 @@ body:not([class*="theme-"]){--bg:#f7f7f5;--canvas:#f7f7f5;--card:#fff;--card-rai
   .prod-status-metrics{grid-template-columns:minmax(0,1fr)}
 }
 
-/* Market Movers uses the same Chart.js surface as the rest of the dashboard.
+/* Rocket Ships & Fallen Angels uses the same Chart.js surface as the rest of the dashboard.
    The focus ring makes the canvas discoverable to keyboard users; the compact
    disclosure below it is a keyboard-readable fallback for every yearly value. */
 .mover-chart{min-width:0}
@@ -500,9 +497,7 @@ th{cursor:pointer;user-select:none}
   #viewToggle .vt{padding:7px 8px!important;font-size:10px!important;letter-spacing:.06em!important;min-height:32px}
   #searchWrap{flex:1 1 100px!important;min-width:88px!important;padding:6px 8px!important;gap:4px!important}
   #srcIn{width:100%!important;min-width:0!important;font-size:13px!important}
-  #tweaksBtn{flex:0 0 34px!important;width:34px;min-height:34px;padding:8px!important;justify-content:center}
   #acDrop{position:fixed!important;left:12px!important;right:12px!important;top:104px!important;width:auto!important;max-width:calc(100vw - 24px);z-index:60}
-  #tweaksPanel{max-width:calc(100vw - 24px);right:12px!important}
 }
 /* __MACRO_FIRST_UI_END__ */
 .market-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:20px 0 26px}
@@ -969,6 +964,65 @@ body #rail{display:none!important}body #main.journey{margin-left:0!important;mar
 #main.journey .market-table-wrap table :is(th,td){padding:10px 8px}
 }
 </style>
+<style>
+.desk .brief-nav,.desk .brief-nav form{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.desk .brief-nav{margin:14px 0}
+.desk .brief-nav button,.desk .brief-nav input{font:inherit;font-size:14px;border:1px solid #dfe3ec;border-radius:12px;padding:8px 13px;background:white;color:#34425d}
+.desk .brief-nav button[aria-pressed=true],.desk .brief-nav button:hover{background:#252842;color:#fff}
+.desk .brief-nav button:disabled{opacity:.45}
+.desk .brief-nav input{width:248px;max-width:100%}
+.desk .brief-nav form{margin-left:auto}
+.desk .brief-nav strong{font-size:22px;letter-spacing:-.6px;margin-right:8px}
+.brief-note,.brief-nav small,.brief-story small,.light-cards small,.light-row small{color:#56647c;font-size:14px;line-height:1.6}
+.brief-note{margin:10px 0 16px}
+.light-cards,.brief-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.light-cards button{text-align:left}
+.light-cards strong,.brief-values b,.brief-values small,.light-row small{display:block}
+.light-cards strong{font-size:clamp(25px,3vw,40px);font-weight:550;letter-spacing:-1.5px;line-height:1.6}
+.light-cards button[aria-pressed=true],.light-cards button:hover{box-shadow:inset 0 0 0 2px var(--signal)}
+.sig0{--signal:#06835c}.sig1{--signal:#eb820f}.sig2{--signal:#d24454}
+.signal{display:inline-flex;align-items:center;font-size:14px;font-weight:550;gap:9px}
+.signal:before{content:'';width:10px;height:10px;border-radius:50%;flex:none;background:var(--signal);box-shadow:0 0 0 4px color-mix(in srgb,var(--signal) 12%,transparent)}
+.light-row{border-bottom:1px solid #e9edf3}
+.light-row summary{display:grid;grid-template-columns:1fr minmax(155px,24%) 18px;align-items:center;cursor:pointer;padding:14px 2px;gap:10px}
+.light-row summary .signal~.signal{display:none}
+.light-row .brief-cols .signal{margin:12px 0}
+.light-cards .ds-box+.ds-box,.brief-cols .ds-box+.ds-box{margin-top:0}
+.read-rank .read-bar{grid-template-columns:minmax(100px,1fr) minmax(40px,1fr) 68px}
+.read-rank .read-bar span{overflow-wrap:anywhere}
+.light-row summary:after{content:'+';color:#6455bf;font-size:21px}.light-row[open] summary:after{content:'−'}
+.light-row[open]{background:#f8f9fd;padding:0 14px 18px;border-radius:15px}
+.brief-cols,.brief-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.brief-cols p{font-size:13px;margin:9px 0}
+.brief-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.brief-layout article,.brief-layout .market-card{margin-bottom:16px}
+.brief-layout aside{min-width:0}
+.brief-values b{font-size:clamp(18px,1.8vw,28px);letter-spacing:-.05em;line-height:1.45}
+.brief-story h2{font-size:20px;font-weight:550;line-height:1.33;margin-top:8px}
+.brief-story .brief-values{border-bottom:1px solid #e9edf3;padding-bottom:15px}
+.brief-values span{font-size:14px;color:#485576}
+.read-bar{width:100%;display:grid;grid-template-columns:45px minmax(0,1fr) 65px;gap:12px;align-items:center;min-height:38px;text-align:left;font-size:14px}
+.read-bar:hover{background:#f5f7fd}
+.read-bar i{position:relative;height:10px;background:#f1f3f8;border-radius:8px}
+.read-bar i:before{content:'';position:absolute;left:50%;top:-5px;height:20px;width:1px;background:#acb4c0}
+.read-bar em{position:absolute;height:100%;border-radius:5px}
+.read-bar b{text-align:right;font-weight:500}
+.desk .canonical-movers-section,.desk .canonical-mover-card{min-width:0;box-shadow:none;border:1px solid #e4e9f0;border-radius:18px;background:#fff;padding:20px;margin:14px 0}
+.desk .canonical-mover-card .market-stats{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.desk .canonical-mover-card h3{font-size:21px;letter-spacing:-.5px}
+.desk .canonical-mover-card .market-table-wrap{overflow:auto}
+.desk .chx-expand{background:#f5f6fb!important;color:#454b64!important}
+#nav a[data-id=movers]{white-space:normal;line-height:1.3;height:auto}
+@media(max-width:970px){
+.brief-layout,.brief-cols{grid-template-columns:1fr}.brief-layout aside{grid-row:1}
+.light-row summary{grid-template-columns:1fr 1fr}.light-row summary:after{display:none}
+.desk .brief-nav form{margin-left:0}.light-cards{gap:6px}.desk .light-cards .ds-box{padding:13px 10px}
+.light-cards small{display:none}.light-cards .signal{display:block;font-size:13px}.light-cards .signal:before{display:block;margin:0 0 10px 3px}
+.desk .brief-nav input{width:210px}.brief-values{gap:6px}.brief-values small{font-size:12px}
+.desk .canonical-movers-section,.desk .canonical-mover-card{padding:10px}
+}
+
+</style>
 </head>
 <body class="theme-clean mode-compact num-sans h-screen overflow-hidden">
 
@@ -1018,7 +1072,7 @@ body #rail{display:none!important}body #main.journey{margin-left:0!important;mar
     </div>
     <!-- Centre: state filter pills -->
     <div class="flex items-center gap-2" id="sPills" style="flex:1 1 auto;min-width:0;overflow-x:auto;white-space:nowrap"></div>
-    <!-- Right: view toggle + search + tweaks + avatar -->
+    <!-- Right: view toggle + search + avatar -->
     <div id="topActions" class="flex items-center gap-2" style="flex:0 0 auto;min-width:0">
       <div class="flex items-center" id="viewToggle" style="background:var(--rule-soft);border-radius:999px;padding:3px;gap:2px">
         <button class="vt" data-view="both"    onclick="setView('both')"    style="padding:5px 14px;border-radius:999px;font-size:9px;text-transform:uppercase;letter-spacing:0.18em;font-weight:600;border:none;background:transparent;color:var(--ink-mute);cursor:pointer;transition:all .15s">Both</button>
@@ -1030,10 +1084,6 @@ body #rail{display:none!important}body #main.journey{margin-left:0!important;mar
         <input id="srcIn" placeholder="Search markets" aria-label="Search markets or postcodes" oninput="onSearchInput(this.value)" onkeydown="onSearchKey(event)" onfocus="showAC()" autocomplete="off" style="background:transparent;border:none;outline:none;font-size:11px;color:var(--ink);width:120px" />
         <div id="acDrop" class="hidden absolute top-10 left-0 w-72 max-h-64 overflow-y-auto z-50" style="background:var(--card-raised);border:1px solid var(--rule);box-shadow:var(--shadow-lg);border-radius:var(--radius-sm)"></div>
       </div>
-      <button id="tweaksBtn" onclick="toggleTweaks(event)" aria-label="Open Tweaks" class="flex items-center gap-2" style="padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:9px;text-transform:uppercase;letter-spacing:0.2em;font-weight:600;border:none;cursor:pointer;transition:opacity .15s">
-        <span class="material-symbols-outlined" style="font-size:13px">tune</span>
-        <span class="tweaks-label">Tweaks · 5 Themes</span>
-      </button>
       <div id="avatarDot" class="flex items-center justify-center" style="width:32px;height:32px;border-radius:999px;background:var(--accent);color:var(--accent-on);font-weight:600;font-size:12px;letter-spacing:0.05em;flex:0 0 32px" title="Jimmy Dibble">J</div>
     </div>
   </header>
@@ -1042,63 +1092,11 @@ body #rail{display:none!important}body #main.journey{margin-left:0!important;mar
   <div id="content" style="padding:var(--pad-main) var(--pad-main) 64px;max-width:1440px;margin:0 auto"></div>
   <footer style="padding:24px var(--pad-main);display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule-soft);max-width:1440px;margin:0 auto">
     <div class="flex items-center gap-3">
-      <div style="width:6px;height:6px;border-radius:999px;background:var(--sage)"></div>
-      <span class="sc-label" style="color:var(--ink-mute)">Live</span>
-      <span class="sc-label" style="color:var(--ink-faint)">·</span>
       <span class="sc-label" id="upd" style="color:var(--ink-mute)">Checking snapshot date</span>
     </div>
     <span class="sc-label" style="color:var(--ink-faint)">© 2026 Grange Land Intelligence</span>
   </footer>
 </main>
-
-<!-- ═══════════════════════════════════════════════════════════════════
-     TWEAKS PANEL — slide-over from right, triggered by top-right button.
-     Matches the reference screenshot: theme swatches + numeral + density.
-     ═══════════════════════════════════════════════════════════════════ -->
-<div id="tweaksPanel" class="fixed z-40" style="display:none;top:76px;right:var(--pad-main);width:340px;background:var(--card-raised);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:28px">
-  <div class="flex items-center justify-between mb-1">
-    <span class="display-md" style="font-size:24px">Tweaks</span>
-    <button onclick="toggleTweaks()" class="flex items-center" style="color:var(--ink-mute);background:none;border:none;cursor:pointer"><span class="material-symbols-outlined">close</span></button>
-  </div>
-  <p style="font-size:13px;color:var(--ink-soft);margin-bottom:24px;line-height:1.5">Swap the visual direction. Five themes plus density and numeral style.</p>
-
-  <div class="mb-6">
-    <div class="sc-label" style="margin-bottom:10px">Theme · 5 directions</div>
-    <div class="grid grid-cols-5" id="themeSwatches" style="gap:8px">
-      <button data-theme="cream"   onclick="setTheme('cream')"   class="tw-sw relative" style="height:64px;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:linear-gradient(135deg,#f5f1e8 50%,#5a6a3e 50%)">
-        <span style="position:absolute;bottom:6px;left:6px;right:6px;font-size:8px;text-transform:uppercase;letter-spacing:0.15em;font-weight:700;color:#1a1a17">Cream</span>
-      </button>
-      <button data-theme="linen"   onclick="setTheme('linen')"   class="tw-sw relative" style="height:64px;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:linear-gradient(135deg,#faf6eb 50%,#4a3e2e 50%)">
-        <span style="position:absolute;bottom:6px;left:6px;right:6px;font-size:8px;text-transform:uppercase;letter-spacing:0.15em;font-weight:700;color:#2a261f">Linen</span>
-      </button>
-      <button data-theme="devil"   onclick="setTheme('devil')"   class="tw-sw relative" style="height:64px;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:linear-gradient(135deg,#f0e8dc 50%,#a83018 50%)">
-        <span style="position:absolute;bottom:6px;left:6px;right:6px;font-size:8px;text-transform:uppercase;letter-spacing:0.15em;font-weight:700;color:#1a1410">Devil</span>
-      </button>
-      <button data-theme="library" onclick="setTheme('library')" class="tw-sw relative" style="height:64px;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:linear-gradient(135deg,#241f18 50%,#c8a858 50%)">
-        <span style="position:absolute;bottom:6px;left:6px;right:6px;font-size:8px;text-transform:uppercase;letter-spacing:0.15em;font-weight:700;color:#f2ead8">Library</span>
-      </button>
-      <button data-theme="sage"    onclick="setTheme('sage')"    class="tw-sw relative" style="height:64px;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:linear-gradient(135deg,#f5f1e6 50%,#5a6a3e 50%)">
-        <span style="position:absolute;bottom:6px;left:6px;right:6px;font-size:8px;text-transform:uppercase;letter-spacing:0.15em;font-weight:700;color:#1a1e16">Sage</span>
-      </button>
-    </div>
-  </div>
-
-  <div class="mb-6">
-    <div class="sc-label" style="margin-bottom:10px">Hero numerals</div>
-    <div class="flex" id="numeralToggle" style="background:var(--rule-soft);border-radius:12px;padding:3px;gap:2px">
-      <button data-num="serif" onclick="setNumeral('serif')" style="flex:1;padding:10px;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;font-weight:600;border:none;background:transparent;color:var(--ink-mute);cursor:pointer;border-radius:10px;transition:all .15s;font-style:italic;font-family:'Fraunces',serif">Serif Italic</button>
-      <button data-num="sans"  onclick="setNumeral('sans')"  style="flex:1;padding:10px;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;font-weight:600;border:none;background:transparent;color:var(--ink-mute);cursor:pointer;border-radius:10px;transition:all .15s">Sans</button>
-    </div>
-  </div>
-
-  <div>
-    <div class="sc-label" style="margin-bottom:10px">Density</div>
-    <div class="flex" id="densityToggle" style="background:var(--rule-soft);border-radius:12px;padding:3px;gap:2px">
-      <button data-dens="editorial" onclick="setDensity('editorial')" style="flex:1;padding:10px;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;font-weight:600;border:none;background:transparent;color:var(--ink-mute);cursor:pointer;border-radius:10px;transition:all .15s">Editorial</button>
-      <button data-dens="compact"   onclick="setDensity('compact')"   style="flex:1;padding:10px;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;font-weight:600;border:none;background:transparent;color:var(--ink-mute);cursor:pointer;border-radius:10px;transition:all .15s">Compact</button>
-    </div>
-  </div>
-</div>
 
 <!-- Chart expand modal: moves the full chart panel into a viewport-sized overlay (preserving interactivity) -->
 <div id="chartModal" class="chx-modal" onclick="if(event.target===this)closeChartModal()">
@@ -1146,80 +1144,6 @@ document.addEventListener('keydown',(e)=>{
   if(e.key==='Escape' && modal && modal.style.display!=='none') window.closeWelcomeModal();
 });
 // ═══════════════════════════════════════════════════════════════════════
-// TWEAKS — theme / density / numeral style, with localStorage persistence
-// ═══════════════════════════════════════════════════════════════════════
-function toggleTweaks(e){
-  if(e && e.stopPropagation) e.stopPropagation();
-  const p=document.getElementById('tweaksPanel');
-  p.style.display = p.style.display==='block' ? 'none' : 'block';
-}
-function setTheme(name){
-  document.body.classList.remove('theme-cream','theme-linen','theme-devil','theme-library','theme-sage');
-  document.body.classList.add('theme-'+name);
-  localStorage.setItem('grange.theme',name);
-  refreshTweaksActive();
-}
-function setDensity(mode){
-  document.body.classList.remove('mode-editorial','mode-compact');
-  document.body.classList.add('mode-'+mode);
-  localStorage.setItem('grange.density',mode);
-  refreshTweaksActive();
-}
-function setNumeral(kind){
-  document.body.classList.remove('num-serif','num-sans');
-  document.body.classList.add('num-'+kind);
-  localStorage.setItem('grange.numeral',kind);
-  refreshTweaksActive();
-}
-function refreshTweaksActive(){
-  const theme=[...document.body.classList].find(c=>c.startsWith('theme-'))||'theme-sage';
-  document.querySelectorAll('.tw-sw').forEach(b=>{
-    const a = b.dataset.theme===theme.replace('theme-','');
-    b.style.borderColor = a ? 'var(--ink)' : 'transparent';
-    b.style.boxShadow = a ? '0 0 0 3px var(--card-raised), 0 0 0 5px var(--ink)' : 'none';
-  });
-  const dens=[...document.body.classList].find(c=>c.startsWith('mode-'))||'mode-editorial';
-  document.querySelectorAll('#densityToggle button').forEach(b=>{
-    const a = b.dataset.dens===dens.replace('mode-','');
-    b.style.background = a ? 'var(--card-raised)' : 'transparent';
-    b.style.color = a ? 'var(--ink)' : 'var(--ink-mute)';
-    b.style.boxShadow = a ? 'var(--shadow-sm)' : 'none';
-  });
-  const num=[...document.body.classList].find(c=>c.startsWith('num-'))||'num-serif';
-  document.querySelectorAll('#numeralToggle button').forEach(b=>{
-    const a = b.dataset.num===num.replace('num-','');
-    b.style.background = a ? 'var(--card-raised)' : 'transparent';
-    b.style.color = a ? 'var(--ink)' : 'var(--ink-mute)';
-    b.style.boxShadow = a ? 'var(--shadow-sm)' : 'none';
-  });
-  // Also sync the view-toggle buttons
-  document.querySelectorAll('.vt').forEach(b=>{
-    const a = b.dataset.view===(typeof viewMode!=='undefined'?viewMode:'listing');
-    b.style.background = a ? 'var(--ink)' : 'transparent';
-    b.style.color = a ? 'var(--bg)' : 'var(--ink-mute)';
-  });
-}
-// Ensure initial refresh once DOM is ready + default view-toggle is set
-window.addEventListener('load', () => { setTimeout(refreshTweaksActive, 100); });
-// Restore from localStorage on load (FOUC-safe — runs right after <body> tag parses)
-(function restoreTweaks(){
-  try{
-    const t=localStorage.getItem('grange.theme');    if(t) setTheme(t);
-    const d=localStorage.getItem('grange.density');  if(d) setDensity(d);
-    const n=localStorage.getItem('grange.numeral');  if(n) setNumeral(n);
-    refreshTweaksActive();
-  }catch(_){}
-})();
-// Close Tweaks panel when clicking outside
-document.addEventListener('click',e=>{
-  const p=document.getElementById('tweaksPanel');
-  const btn=document.getElementById('tweaksBtn');
-  if(!p||!btn) return;
-  if(p.style.display==='block' && !p.contains(e.target) && !btn.contains(e.target)){
-    p.style.display='none';
-  }
-});
-
 </script>
 <script src="assets/core.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-index.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-points-1.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-points-2.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-points-3.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-points-4.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-points-5.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-points-6.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-series-1.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-1.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-2.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-3.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-4.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-5.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-6.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-7.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-8.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-9.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-10.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-11.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-12.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-13.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-14.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-15.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-16.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-17.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-18.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-19.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-20.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-21.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-22.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-23.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-24.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-25.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-26.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-27.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-28.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-29.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-30.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-31.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-32.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-33.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-34.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-35.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-36.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-37.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-38.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-39.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-40.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-41.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-42.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-43.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-44.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-45.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-46.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-47.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-48.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-49.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-50.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-51.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-52.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-53.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-54.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-55.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-56.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-57.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-58.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-59.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-60.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-61.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-62.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-63.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-64.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-cohorts-65.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-1.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-2.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-3.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-4.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-5.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-6.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-7.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-8.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-9.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-10.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-11.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-12.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-13.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-14.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-15.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-16.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-17.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-18.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-19.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-20.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-21.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-22.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-23.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-24.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-25.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-comparison-26.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/market-wire.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/lots.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/lots-1.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/lots-2.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/lots-3.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/lots-4.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/lots-5.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/lots-6.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/lots-7.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/lots-8.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/scatter-1.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/registry.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/registry-1.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/registry-2.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/registry-3.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/registry-4.js?v=2026-11-02T07%3A26%3A37.656Z"></script><script src="assets/registry-5.js?v=2026-11-02T07%3A26%3A37.656Z"></script>
 <script>
@@ -1549,7 +1473,7 @@ function getPriorityCorridors(available,max){
 const jrPages={
  overview:['Markets','Read the market'], pricing:['Pricing','Read the market'],velocity:['Sales velocity','Read the market'],health:['Market health','Read the market'],compare:['Compare markets','Read the market'],
  corridors:['Growth areas','Explore places'],suburb:['Suburbs','Explore places'],registry:['Lot registry','Explore places'],
- coverage:['Data coverage','Evidence'],movers:['Market movers','Restricted'],insights:['Insights','Restricted']
+ coverage:['Data coverage','Evidence'],movers:['Rocket Ships & Fallen Angels','Restricted'],insights:['Insights','Restricted']
 };
 function jrMove(name){return '<button class="jr-next" data-page="'+name+'" onclick="go(this.dataset.page)">'+jrPages[name][0]+' <span aria-hidden="true">→</span></button>'}
 function jrNav(page){return ''}
@@ -1570,10 +1494,10 @@ function jrPeriod(){
 }
 function jrTrend(items,key,title,note){
  const months=Array.from({length:marketUi.jrMonths||13},(_,i)=>rlpMonth(marketAsOf(),(marketUi.jrMonths||13)-1-i))
- const series=items.map(({cell,name})=>{
+ const series=items.map(({cell,name},idx)=>{
    const map=new Map()
    for(const p of cell?.ts?.soldMonthly||[])map.set(p.m,map.has(p.m)?null:p)
-   return {label:name,borderColor:deskMetrics[key]?.[1],backgroundColor:(deskMetrics[key]?.[1]||jrColours[0])+'bd',data:months.map(m=>rlpMetric(map.get(m),key)),_currency:['medPrice','medRate'].includes(key),_unit:key==='medSize'?' m²':key==='medRate'?' /m²':''}
+   return {label:name,borderColor:idx?jrColours[(idx+1)%jrColours.length]:deskMetrics[key]?.[1],backgroundColor:(idx?jrColours[(idx+1)%jrColours.length]:deskMetrics[key]?.[1]||jrColours[0])+'bd',data:months.map(m=>rlpMetric(map.get(m),key)),_currency:['medPrice','medRate'].includes(key),_unit:key==='medSize'?' m²':key==='medRate'?' /m²':''}
  })
  return marketChart(title,note,months.map(m=>rlpDate(m,true)),series,key==='count'?'bar':'line')
 }
@@ -1680,10 +1604,11 @@ function deskSearchKey(e){
  }
 }
 function deskOpen(f,retain=false){
- const before=navSnapshot(),prev=deskCurrent()
+ const before=navSnapshot(),prev=deskCurrent(),fromPage=pg
  cState=f.state||null;setActiveSuburbName(f.suburb||null,cState)
  Object.assign(marketUi,{corridor:f.corridor||null,lga:f.lga||null,estate:f.estate||null,macroPeer:null,deskTab:null})
  pg=activeSub?'suburb':f.corridor||f.lga?'corridors':'overview'
+ if(retain&&['insights','movers'].includes(fromPage))pg=fromPage
  if(retain&&deskAllowed().includes(prev))marketUi.deskTab=prev
  document.getElementById('srcIn')?.blur()
  commitNavChange(before);syncNavigationChrome();render()
@@ -1738,12 +1663,18 @@ function deskCompareNotes(rows){return '<div class="ds-foot">'+rows.map(o=>`<but
 function deskChart(config){
  const {datasets:d}=config.data,opt=config.options
  opt.plugins.legend.display=d.length>1
+ opt.plugins.tooltip.cornerRadius=12
+ for(const [key,axis] of Object.entries(opt.scales||{})){if(!axis)continue
+ axis.grid={...axis.grid,color:'#edf0f6',drawTicks:false,display:key!=='x'}
+ axis.ticks={...axis.ticks,padding:9,color:'#52607a'}
+ }
  opt.plugins.tooltip.backgroundColor='#1a2136';opt.plugins.tooltip.padding=12
  for(const [i,s] of d.entries()){
  const bar=(s.type||config.type)==='bar'
+ if(bar){s.maxBarThickness=38;s.categoryPercentage=.75}
  s.borderWidth=bar?0:2.8;s.borderRadius=bar?6:0;s.pointRadius=bar?0:2.5;s.pointHoverRadius=5
  if(!bar){
- s.pointBackgroundColor=s.borderColor;s.cubicInterpolationMode='monotone'
+ s.pointBackgroundColor=s.borderColor;s.pointBorderColor='#fff';s.pointBorderWidth=1.3;s.cubicInterpolationMode='monotone';s.spanGaps=false
  if(d.length===1){s.fill='origin';s.backgroundColor=ctx=>{
  const {chartArea:a,ctx:c}=ctx.chart
  if(!a)return 'transparent'
@@ -2000,7 +1931,7 @@ const pages=[
   // READ THE MARKET — top-level synthesis
   {id:'insights',icon:'auto_awesome',label:'Insights',section:'Read the market'},
   {id:'overview',icon:'dashboard',label:'Overview',section:'Read the market'},
-  {id:'movers',icon:'rocket_launch',label:'Market Movers',section:'Read the market'},
+  {id:'movers',icon:'rocket_launch',label:'Rocket Ships & Fallen Angels',section:'Read the market'},
   {id:'health',icon:'monitor_heart',label:'Market Health',section:'Read the market'},
   // DRILL IN — specific dimensions
   {id:'pricing',icon:'trending_up',label:'Pricing',section:'Drill in'},
@@ -2629,7 +2560,7 @@ function navShortLabel(label){
   // Abbreviate long labels for the 72px-wide rail
   const map = {
     'Insights':'Insights', 'Overview':'Overview', 'Market Health':'Health',
-    'Market Movers':'Movers',
+    'Rocket Ships & Fallen Angels':'Movers',
     'Pricing':'Pricing', 'Sales Velocity':'Velocity', 'Corridors':'Corridors',
     'Suburb Profile':'Suburb', 'Compare markets':'Compare', 'Lot Registry':'Registry',
     'Data Coverage':'Coverage', 'Admin':'Admin'
@@ -5044,7 +4975,7 @@ function marketRenderMovers(cell){
       +'<div class="market-grid" style="grid-template-columns:minmax(0,1fr)">'+(items.length?items.map((entry,i)=>marketMoverCard(entry,kind,i+1)).join(''):'<p class="market-empty" role="status">No markets qualify for this list in the exact selected scope. Sufficient comparable achieved history is required.</p>')+'</div></section>';
   };
   return '<p class="market-basis">'+E(basis)+'. '+E(reportedBasis)+'</p>'
-    +section('Rocket Ships','rocketships',movers.rocketships,'Highest-ranked achieved-rate movement under the existing ranking. A higher rank can still represent a decline.')
+    +readRanks(movers)+section('Rocket Ships','rocketships',movers.rocketships,'Highest-ranked achieved-rate movement under the existing ranking. A higher rank can still represent a decline.')
     +section('Fallen Angels','fallenAngels',movers.fallenAngels,'Lower-ranked achieved-rate movement with a decline in the current or oldest-window comparison.');
 }
 // __CANONICAL_MOVERS_RICH_END__
@@ -5129,12 +5060,12 @@ function marketCoverageCue(filters){
 }
 function marketOpenCoverage(filters){
   const before=navSnapshot(),f=filters||marketFilters();
-  Object.assign(coverageUi,{state:f.state||null,area:f.corridor||null,lga:f.lga||null,suburb:f.suburb||null,postcode:null,search:'',source:['rpdata','rea'].includes(f.source)?f.source:'all',page:1});
+  Object.assign(coverageUi,{light:null,state:f.state||null,area:f.corridor||null,lga:f.lga||null,suburb:f.suburb||null,postcode:null,search:'',source:['rpdata','rea'].includes(f.source)?f.source:'all',page:1});
   pg='coverage';commitNavChange(before);syncNavigationChrome();render();
 }
 function coverageFilter(field,value){
   const before=navSnapshot();
-  if(field==='clear')Object.assign(coverageUi,{state:null,area:null,lga:null,suburb:null,postcode:null,search:'',source:'all',page:1});
+  if(field==='clear')Object.assign(coverageUi,{light:null,state:null,area:null,lga:null,suburb:null,postcode:null,search:'',source:'all',page:1});
   else if(field==='state'){coverageUi.state=value||null;Object.assign(coverageUi,{area:null,lga:null,suburb:null,postcode:null,page:1});}
   else if(field==='area'){coverageUi.area=value||null;Object.assign(coverageUi,{lga:null,suburb:null,postcode:null,page:1});}
   else if(field==='source'&&['all','rpdata','rea'].includes(value)){coverageUi.source=value;coverageUi.page=1;}
@@ -5175,25 +5106,136 @@ function coverageListingFreshness(){
   const E=askingSoldEscape,s=R.productionStatus||{},when=s.lastCurrentSuccess||s.generatedAt||null;
   return '<section class="coverage-freshness"><h2>Land for sale: freshness</h2><p>A separate portal-listing check for the whole published dataset. RP Data in this audit supplies reported sales, not current advertisements.</p><p><strong>Last verified listing analysis:</strong> '+E(coverageHumanDate(when))+' · <strong>Current rows marked fresh:</strong> '+E(marketNumber(typeof s.activeFreshPct==='number'?s.activeFreshPct:null,'','%'))+'</p><p>These are the published audit values, not a live check or a freshness guarantee for every suburb. Historical sale windows below answer a different question.</p></section>';
 }
-function renderDataCoverage(){
-  const E=askingSoldEscape,audit=coverageAudit(),query=String(coverageUi.search||'').trim().toLowerCase(),scope={state:coverageUi.state,corridor:coverageUi.area,lga:coverageUi.lga,suburb:coverageUi.suburb,postcode:coverageUi.postcode};
-  const all=coverageConstituents(audit,scope),filtered=all.filter(row=>!query||[row.suburb,row.state,row.postcode,row.corridor,row.lga].join(' ').toLowerCase().includes(query));
-  const size=25,pagesCount=Math.max(1,Math.ceil(filtered.length/size)),page=Math.min(Number.isInteger(coverageUi.page)&&coverageUi.page>0?coverageUi.page:1,pagesCount),shown=filtered.slice((page-1)*size,page*size),sources=['rpdata','rea'].includes(coverageUi.source)?[coverageUi.source]:['rpdata','rea'];
-  const states=[...new Set(audit.rows.map(row=>row.state))].sort(),areas=[...new Set(audit.rows.filter(row=>!coverageUi.state||row.state===coverageUi.state).map(row=>row.corridor).filter(Boolean))].sort();
-  const option=(value,label,current)=>'<option value="'+E(value)+'"'+(value===current?' selected':'')+'>'+E(label)+'</option>';
-  const controls='<div class="coverage-filters"><label>State<select aria-label="Coverage state" onchange="coverageFilter(\'state\',this.value)">'+option('','All states',coverageUi.state||'')+states.map(s=>option(s,s,coverageUi.state)).join('')+'</select></label><label>Growth area<select aria-label="Coverage growth area" onchange="coverageFilter(\'area\',this.value)">'+option('','All areas',coverageUi.area||'')+areas.map(a=>option(a,a,coverageUi.area)).join('')+'</select></label><label>Source<select aria-label="Coverage source" onchange="coverageFilter(\'source\',this.value)">'+option('all','Both sources',coverageUi.source)+option('rpdata','RP Data sales',coverageUi.source)+option('rea','REA reported sales',coverageUi.source)+'</select></label><label class="coverage-search">Find a suburb or postcode<input id="coverage-search" type="search" value="'+E(coverageUi.search)+'" oninput="coverageFilter(\'search\',this.value)" placeholder="Suburb, postcode or area"/></label><button onclick="coverageFilter(\'clear\',\'\')">All '+E(audit.rows.length)+' suburbs</button></div>';
-  const header='<thead><tr><th scope="col" class="coverage-locality">Tracked suburb</th><th scope="col" class="coverage-source">Source</th>'+audit.quarters.map(q=>'<th scope="col" title="'+E(q.currentPartial?'Partial through '+coverageHumanDate(q.through):'Closed calendar quarter; data can still be incomplete')+'">'+E(q.key.slice(5)+' '+q.key.slice(0,4))+(q.currentPartial?' *':'')+'</th>').join('')+'</tr></thead>';
-  const body=shown.map(row=>sources.map((source,sourceIndex)=>'<tr>'+(sourceIndex===0?'<th scope="rowgroup" rowspan="'+sources.length+'" class="coverage-locality"><strong>'+E(row.suburb)+'</strong><span>'+E(row.state)+' '+E(row.postcode)+'</span>'+coverageRowWindows(audit,row)+'</th>':'')+'<th scope="row" class="coverage-source">'+(source==='rpdata'?'RP Data':'REA')+'</th>'+audit.quarters.map((q,i)=>{
-    const tuple=coverageTuple(audit,row,source,i),labels=coverageCellLabel(tuple,q),code=q.currentPartial&&tuple[0]==='g'?'u':tuple[0];
-    const meaning=(source==='rpdata'?'RP Data':'REA')+' · '+row.suburb+' '+row.state+' '+q.key+' · '+labels.join(' · ');
-    return '<td class="coverage-status coverage-'+code+'" data-coverage-status="'+code+'" data-coverage-flags="'+tuple[1]+'" title="'+E(meaning)+'" aria-label="'+E(meaning)+'">'+coverageCompactCell(tuple,q)+'</td>';
-  }).join('')+'</tr>').join('')).join('');
-  const snapshot=audit.valid?'<p class="coverage-snapshot"><strong>RP Data audit:</strong> '+E(audit.payload.snapshot.publishedImports)+' imports live · '+E(audit.payload.snapshot.assessedUnpublishedImports)+' assessed files not published · data as of '+E(coverageHumanDate(audit.asOf))+' · audit '+E(coverageHumanDate(audit.payload.auditAsOf))+'</p>':'<p class="coverage-warning" role="status">'+E(audit.reason)+' The current '+E(audit.rows.length)+'-suburb roster is retained; all cells are unverified.</p>';
-  const focused=[coverageUi.suburb,coverageUi.lga,coverageUi.state].filter(Boolean).join(' · ');
-  const summary=jrStats(jrKey('Matching suburbs',jrNumber(filtered.length),'Selected geography'),jrKey('Published history',jrNumber(filtered.filter(r=>sources.some(s=>audit.quarters.some((q,i)=>coverageTuple(audit,r,s,i)[0]==='g'))).length),'Suburbs with a green quarter'),jrKey('Pending updates',jrNumber(filtered.filter(r=>sources.some(s=>audit.quarters.some((q,i)=>coverageTuple(audit,r,s,i)[1]&4))).length),'Suburbs awaiting publication'))
-  const pager='<div class="coverage-pager"><span>'+E(filtered.length?((page-1)*size+1)+'–'+Math.min(page*size,filtered.length):'0')+' of '+E(filtered.length)+' matching suburbs · '+E(audit.rows.length)+' tracked in total'+(focused?' · '+E(focused):'')+'</span><button'+(page<=1?' disabled':'')+' onclick="coverageFilter(\'page\','+(page-1)+')">Previous</button><span>Page '+page+' of '+pagesCount+'</span><button'+(page>=pagesCount?' disabled':'')+' onclick="coverageFilter(\'page\','+(page+1)+')">Next</button></div>';
-  return '<div class="fi coverage-page" data-canonical-page="coverage"><header class="coverage-head"><h1>Data coverage</h1><p>'+E(audit.rows.length)+' tracked suburbs. Source windows are not a count of every market transaction.</p></header>'+summary+snapshot+'<div class="coverage-legend"><span class="coverage-g">✓ Live = published source window</span><span class="coverage-o">◷ Pending = acquired, not live</span><span class="coverage-u">? Unverified = missing / uncertain history</span><span>* Current quarter is partial</span></div>'+controls+pager+'<div class="coverage-grid-scroll" tabindex="0" role="region" aria-label="Source-separated quarterly history; scroll horizontally"><table class="coverage-grid">'+header+'<tbody>'+(body||'<tr><td colspan="'+(audit.quarters.length+2)+'">No canonical suburb matches these filters. Clear filters or search another name.</td></tr>')+'</tbody></table></div>'+pager+'<p class="coverage-footnote">* Partial through '+E(coverageHumanDate(audit.asOf))+'. A closed calendar quarter can still have incomplete data. Grey cells with pending badges have an acquired refresh, but no verified local history; they are not observed zero sales. Source views overlap and must not be added.</p>'+coverageListingFreshness()+'<details class="macro-details"><summary>How to read this audit</summary><p>Each cell describes retained source windows for the named locality. A complete green quarter needs an admitted published source window containing that entire closed quarter. Partial windows, older observations awaiting membership recheck and gaps stay unverified. Pending refresh badges remain visible even where older observations exist. Deferred / planned work is labelled separately and is not acquired.</p><p>REA cells remain unverified because this audit has no admitted complete source-window history for REA. That does not mean its charts have no observations. Source-window status never certifies complete annual or full-market transactions.</p><p>The import counts are an audit snapshot matched to this publication. Use Windows & notes beside a suburb to see exact included dates, limitations and lifecycle labels. Estate views inherit only the actual suburb audit; unavailable geographic intersections are not replaced with wider coverage.</p></details></div>';
+function rlpSpark(months,key,asOf){
+ const values=months.map(p=>rlpMetric(p,key)),ok=values.filter(Number.isFinite)
+ if(!ok.length)return '<div class="rv-missing">No usable monthly series</div>'
+ const bar=key==='count',lo=bar?0:Math.min(...ok),hi=Math.max(...ok),id='wash-'+(++readSparkId)
+ let ink='',dots='',run=[]
+ function end(){
+  if(run.length>1){
+   let d='M'+run[0]
+   for(let i=1;i<run.length;i++){
+    const [x,y]=run[i],prev=run[i-1],slope=(y-prev[1])/22
+    // Shape-preserving cubic through each reported month. Never bridge a gap.
+    const tangent=j=>{
+     if(j===0||j===run.length-1)return slope
+     const l=run[j][1]-run[j-1][1],r=run[j+1][1]-run[j][1]
+     return l*r<=0?0:2*l*r/(l+r)/22
+    }
+    d+=' C'+(prev[0]+22/3)+' '+(prev[1]+22/3*tangent(i-1))+' '+(x-22/3)+' '+(y-22/3*tangent(i))+' '+x+' '+y
+   }
+   ink+='<path fill="url(#'+id+')" d="'+d+' V58 H'+run[0][0]+' Z"/><path stroke="currentColor" stroke-width="2.3" fill="none" d="'+d+'"/>'
+  }
+  run=[]
+ }
+ values.forEach((v,i)=>{
+  if(v==null){end();return}
+  const x=10+i*22,y=hi===lo?(bar?55:31):55-46*(v-lo)/(hi-lo)
+  const tip='<title>'+rlpDate(rlpMonth(asOf,12-i),true)+' · '+(bar?jrNumber(v)+' sales':rlpMoney(v)+(key==='medRate'?' /m²':''))+'</title>'
+  if(bar)ink+='<rect x="'+(x-7)+'" y="'+y+'" width="14" height="'+(55-y)+'" opacity="'+(i===12?1:.68)+'" rx="3">'+tip+'</rect>'
+  else{run.push([x,y]);dots+='<circle cx="'+x+'" cy="'+y+'" r="'+(i===12?4.5:2.2)+'" stroke="white" stroke-width="1">'+tip+'</circle>'}
+ })
+ end()
+ return '<svg class="rv-spark" viewBox="0 0 284 60" aria-hidden="true"><defs><linearGradient x1="0" x2="0" y1="0" y2="1" id="'+id+'"><stop stop-color="currentColor" stop-opacity=".24"/><stop offset="1" stop-color="currentColor" stop-opacity=".015"/></linearGradient></defs>'+ink+dots+'</svg>'
 }
+let readSparkId=0
+const lightLabels=['Live & current','Backfill pending','Needs attention']
+function coverageLight(a,r,source,fresh){
+ if(!a.valid||!a.quarters.length)return 2
+ const series=a.quarters.map((q,i)=>coverageTuple(a,r,source,i))
+ if(series.some(t=>t[1]&4||t[0]==='o'))return 1
+ const last=series.at(-1)
+ if(!fresh||series.some(t=>t[1]&8)||!last[2].length)return 2
+ const covered=a.payload.windows.some(w=>w.source===source&&w.admitted&&w.lifecycle==='published'&&w.through>=a.asOf&&w.from<=a.asOf&&last[2].some(k=>String(k)===String(w.id)))
+ return covered?0:2
+}
+function lightPick(k){coverageUi.light=k;coverageUi.page=1;render()}
+function renderDataCoverage(){
+ const f=coverageUi,E=deskEscape,a=coverageAudit(),s=R.productionStatus||{},age=liveDataAgeHours(s)
+ const fresh=String(s.trustStatus).toLowerCase()==='green'&&Number.isFinite(age)&&age>=0&&age<=50&&a.asOf===askingSoldDate(s.generatedAt||marketContract()?.builtAt)
+ const query=(f.search||'').trim().toLowerCase()
+ const rows=coverageConstituents(a,{state:f.state,corridor:f.area,lga:f.lga,suburb:f.suburb,postcode:f.postcode}).filter(r=>[r.suburb,r.state,r.postcode,r.corridor,r.lga].join(' ').toLowerCase().includes(query))
+ const groups=[0,0,0],all=rows.map(r=>{
+  const lights=['rpdata','rea'].map(src=>coverageLight(a,r,src,fresh))
+  const status=f.source==='rpdata'?lights[0]:f.source==='rea'?lights[1]:lights.includes(1)?1:Math.max(...lights)
+  groups[status]++;return {r,status,lights}
+ })
+ const subset=all.filter(o=>f.light==null||o.status===f.light),n=Math.max(1,Math.ceil(subset.length/25)),page=Math.min(n,Math.max(1,Number(f.page)||1))
+ const chip=(k,label)=>'<span class="signal sig'+k+'">'+E(label||lightLabels[k])+'</span>'
+ const summary=lightLabels.map((l,i)=>'<button class="ds-box sig'+i+'" aria-pressed="'+(f.light===i)+'" onclick="lightPick('+(i===f.light?'null':i)+')">'+chip(i)+'<strong>'+jrNumber(groups[i])+'</strong><small>'+['Published through the snapshot','Acquired, awaiting publication','Stale, deferred or unverified'][i]+'</small></button>').join('')
+ const scope=[f.state,f.area,f.lga,f.suburb,f.postcode].filter(Boolean).join(' · ')||'Australia'
+ const list=subset.slice((page-1)*25,page*25).map(({r,status,lights})=>{
+  const history=['rpdata','rea'].map((src,j)=>'<div><h3>'+(j?'REA':'RP Data')+'</h3>'+chip(lights[j])+a.quarters.map((q,i)=>'<p><b>'+E(q.key)+'</b> '+E(coverageCellLabel(coverageTuple(a,r,src,i),q).join(' · '))+'</p>').join('')+'</div>').join('')
+  return '<details class="light-row"><summary><span><b>'+E(r.suburb)+'</b><small>'+E(r.state+' '+r.postcode+' · '+(r.corridor||'—'))+'</small></span>'+chip(status)+lights.map((k,i)=>chip(k,(i?'REA':'RP Data')+' · '+['Current','Pending','Check'][k])).join('')+'</summary><div class="brief-cols">'+history+'</div>'+coverageRowWindows(a,r)+'</details>'
+ }).join('')
+ return deskFrame('coverage','<div class="coverage-page"><h1>Data coverage</h1><p>'+E(scope)+' · '+jrNumber(rows.length)+' suburbs · '+E(coverageHumanDate(a.asOf))+'</p><div class="light-cards">'+summary+'</div><p class="brief-note">'+(!a.valid?E(a.reason):!fresh?'This snapshot is out of date. No suburb can be marked current. ':'')+'Select a suburb for quarterly history by source.</p><div class="brief-nav">'+[['all','Both sources'],['rpdata','RP Data'],['rea','REA']].map(([k,l])=>'<button aria-pressed="'+(f.source===k)+'" onclick="coverageFilter(\'source\',\''+k+'\')">'+l+'</button>').join('')+'<form onsubmit="event.preventDefault();coverageFilter(\'search\',this.elements.place.value)"><input name="place" aria-label="Filter coverage" placeholder="Suburb, area or postcode" value="'+E(f.search||'')+'"><button>Find</button></form><button onclick="coverageFilter(\'clear\')">Reset</button></div><section class="ds-box">'+(list||'<p>No suburbs match this selection.</p>')+'</section><div class="brief-nav"><button '+(page===1?'disabled':'')+' onclick="coverageFilter(\'page\','+(page-1)+')">Previous</button> '+page+' / '+n+' · '+subset.length+' suburbs <button '+(page===n?'disabled':'')+' onclick="coverageFilter(\'page\','+(page+1)+')">Next</button></div></div>')
+}
+function readDelta(a,b){
+ return Number.isFinite(a)&&Number.isFinite(b)&&b>0?(a/b-1)*100:null
+}
+function readPct(x,unit='%'){
+ if(!Number.isFinite(x))return '—'
+ const n=Math.abs(x)<.05?0:x
+ return (n>0?'+':'')+n.toFixed(1)+unit
+}
+function readSeries(cell,asOf){
+ const pts=rlpMonths(cell,asOf)
+ return pts.map((p,i)=>{
+  const value=k=>rlpMetric(p,k),delta=k=>readDelta(value(k),rlpMetric(pts[i-1],k))
+  return {date:rlpMonth(asOf,12-i),rate:value('medRate'),price:value('medPrice'),sales:value('count'),rateMove:delta('medRate'),salesMove:delta('count'),priceMove:delta('medPrice'),lots:p?.distinctLots}
+ })
+}
+function readPlace(f){
+ const label=f.estate||f.suburb||f.corridor||f.lga||f.state||'Australia'
+ const row=f.suburb&&coverageRoster().find(r=>r.suburb===f.suburb&&r.state===f.state)
+ let parent=f.estate?{state:f.state,suburb:f.suburb}:f.suburb&&row?.corridor&&row.corridor!=='Unknown'?{state:f.state,corridor:row.corridor}:f.corridor||f.lga||f.suburb?{state:f.state}:f.state?{}:null
+ if(!f.state)parent=null
+ return {label,parent}
+}
+function readBars(rows,keep=true){
+ const high=Math.max(1,...rows.map(o=>Math.abs(o.delta||0)))
+ return rows.map(o=>{const width=Math.abs(o.delta||0)*50/high
+ return '<button class="read-bar" data-f="'+deskEscape(JSON.stringify(o.f))+'" onclick="deskOpen(JSON.parse(this.dataset.f),'+keep+')"><span>'+deskEscape(o.name)+'</span><i><em style="left:'+(o.delta<0?50-width:50)+'%;width:'+width+'%;background:'+(o.delta<0?'#c94d57':'#087e80')+'"></em></i><b>'+readPct(o.delta)+'</b></button>'
+ }).join('')
+}
+function readRanks(movers){
+ return '<div class="brief-cols">'+[['Rocket Ships',movers.rocketships],['Fallen Angels',movers.fallenAngels]].map(([title,rows])=>{
+ const list=(Array.isArray(rows)?rows:[]).filter(r=>r.state&&r.suburb).map(r=>({name:r.suburb+' · '+r.state,f:{state:r.state,suburb:r.suburb},delta:marketMoverChange(r,'psm','r0')}))
+ return '<article class="ds-box read-rank"><h2>'+title+'</h2><p>Annual change in sold $/m² · ranked order</p>'+ (readBars(list,false)||'<p>No qualifying markets.</p>')+'</article>'
+ }).join('')+'</div>'
+}
+function readFeed(cell){
+ const f=marketFilters(),E=deskEscape,asOf=marketAsOf(),series=readSeries(cell,asOf),{label,parent}=readPlace(f)
+ const wider=parent&&marketResolveScope({...parent,source:f.source}),bench=wider&&readSeries(wider,asOf),ref=parent&&(parent.suburb||parent.corridor||parent.state||'Australia')
+ const peers=f.state?[]:R.stateList.filter(k=>k&&k!=='Unknown').map(state=>({name:state,f:{state},delta:readSeries(marketResolveScope({state,source:f.source}),asOf)[12].rateMove})).sort((x,y)=>(y.delta??-Infinity)-(x.delta??-Infinity))
+ const post=series.map((p,i)=>{
+  if(!i||p.sales==null&&p.rate==null&&p.price==null)return ''
+  const a=p.rateMove,b=p.salesMove,other=bench?.[i]?.rateMove
+  const dir=x=>Math.abs(x)<.05?'held steady':x>0?'rose':'fell'
+  const title=a==null?'Too few comparable rate observations':'Sold rates '+dir(a)+(b==null?'':' · recorded sales '+dir(b))
+  const gap=a!=null&&other!=null?a-other:null
+  const previous=series[i-1]?.rateMove
+  const momentum=a!=null&&previous!=null?'Rate change moved from '+readPct(previous)+' to '+readPct(a)+'. ':''
+  const context=parent?(gap==null?'No matching rate comparison with '+E(ref)+'.':Math.abs(gap)<.05?'Rate growth matched '+E(ref)+'.':readPct(Math.abs(gap),'').replace('+','')+' percentage points '+(gap>0?'above ':'below ')+E(ref)+' ('+readPct(other)+').'):''
+  const mix=a!=null&&p.priceMove!=null&&a*p.priceMove<0&&Math.min(Math.abs(a),Math.abs(p.priceMove))>=.05?' Lot prices and rates moved in opposite directions. Check the mix of lot sizes.':''
+  return '<article class="ds-box brief-story"><small>'+E(rlpDate(p.date,true))+' · '+E(label)+'</small><h2>'+title+'</h2><div class="brief-values">'+[['Sold / m²',rlpMoney(p.rate),a],['Median lot',rlpMoney(p.price),p.priceMove],['Recorded sales',jrNumber(p.sales),b]].map(([l,v,d])=>'<div><small>'+l+'</small><b>'+v+'</b><span>'+readPct(d)+'</span></div>').join('')+'</div><p>'+momentum+context+mix+'</p></article>'
+ }).reverse().join('')
+ const summary=peers.filter(o=>Number.isFinite(o.delta)),up=summary.filter(o=>o.delta>=.05).length
+ const right=peers.length?'<article class="ds-box"><h2>Across Australia</h2><p>'+up+' of '+summary.length+' comparable states and territories had rising rates.</p>'+readBars(peers)+'<p>Monthly change in sold $/m² · '+E(rlpDate(series[12].date,true))+'</p></article>':''
+ const cached=R.insights||{},fp=marketContract()?.inputFingerprint
+ const scoped=fp&&(cached.inputFingerprint===fp||(!cached.inputFingerprint&&R.insightInputFingerprint===fp))&&!f.source&&!f.suburb&&!f.estate&&!f.lga&&!f.corridor?(f.state?cached.states?.[f.state]:cached.national):null
+ const articles=Array.isArray(scoped)?scoped.map(x=>'<article class="ds-box"><h2>'+E(x.title)+'</h2><p>'+E(x.narrative)+'</p></article>').join(''):''
+ return '<p class="brief-note">Monthly changes · reported lot area · through '+E(rlpDate(series[12].date,true))+'. Incomplete records can look like a slowdown. A dash means evidence is insufficient.</p><div class="brief-layout"><div>'+(post||'<p>No closed months with usable observations in this selection.</p>')+'</div><aside>'+right+jrTrend([{cell,name:label},...(wider?[{cell:wider,name:ref}]:[])],'medRate','Sold rate / m²','Reported area · all sizes')+articles+'</aside></div>'
+}
+function readProtected(page,cell){
+ const f=marketFilters(),{label,parent}=readPlace(f),isFeed=page==='insights'
+ const name=isFeed?'Insights':'Rocket Ships & Fallen Angels'
+ const crumb=parent?deskLink(parent,deskEscape(parent.suburb||parent.corridor||parent.state||'Australia')+' ↑','',true):''
+ const buttons='<div class="brief-nav">'+deskLink({},'Australia','',true)+R.stateList.filter(k=>k&&k!=='Unknown').map(k=>deskLink({state:k},deskEscape(k),'',true)).join('')+'</div>'
+ const intro='<header class="ds-head"><h1>'+name+'</h1></header>'+buttons+'<div class="brief-nav"><strong>'+deskEscape(label)+'</strong>'+crumb+(f.source?'<span>'+deskEscape(f.source)+'</span>':'')+'<small>Search a corridor, council or suburb above</small></div>'
+ return deskFrame(page,intro+(cell?(isFeed?readFeed(cell):marketRenderMovers(cell)):'<p>No exact market matches this selection.</p>'))
+}
+
 // __COVERAGE_UI_END__
 
 // __MACRO_MARKET_HELPERS_START__
@@ -5364,21 +5406,6 @@ function rlpMonths(cell,asOf){
   for(const p of cell?.ts?.soldMonthly||[])if(p?.m)byMonth.set(p.m,byMonth.has(p.m)?null:p);
   return Array.from({length:13},(_,i)=>byMonth.get(rlpMonth(asOf,12-i))||null);
 }
-function rlpSpark(months,key,asOf){
-  const data=months.map(p=>rlpMetric(p,key)),valid=data.filter(Number.isFinite);
-  if(!valid.length)return '<div class="rv-missing">No usable monthly series</div>';
-  const lo=key==='count'?0:Math.min(...valid),hi=Math.max(...valid);
-  let path='',marks='',prior=false;
-  data.forEach((v,i)=>{
-    if(v==null){prior=false;return}
-    const x=10+22*i,y=hi===lo?(key==='count'?54:31):54-46*(v-lo)/(hi-lo);
-    const title=rlpDate(rlpMonth(asOf,12-i),true)+' · '+(key==='count'?v.toLocaleString('en-AU')+' sales':rlpMoney(v)+(key==='medRate'?' /m²':''));
-    if(key==='count')marks+='<rect x="'+(x-7)+'" y="'+y+'" width="14" height="'+(54-y)+'" rx="2"><title>'+title+'</title></rect>';
-    else {path+=(prior?'L':'M')+x+' '+y+' ';marks+='<circle cx="'+x+'" cy="'+y+'" r="'+(i===12?4:2.5)+'"><title>'+title+'</title></circle>';}
-    prior=true;
-  });
-  return '<svg class="rv-spark" viewBox="0 0 284 60" aria-hidden="true"><path d="M1 54H283" stroke="#d8ded8"/><path d="'+path+'" stroke="currentColor" stroke-width="2.4" fill="none"/>'+marks+'</svg>';
-}
 function rlpPulse(cell){
   const asOf=marketAsOf(),months=rlpMonths(cell,asOf),last=months[12],latest=rlpDate(rlpMonth(asOf,0),true),first=rlpDate(rlpMonth(asOf,12),true);
   const definitions=[['medPrice','Median sold price','per lot'],['medRate','Median sold rate','per m² of reported land'],['count','Recorded sales','transactions in '+latest]];
@@ -5468,7 +5495,8 @@ function marketMacroOverview(cell){
 function renderCanonicalMarketPage(page){
   if(deskRoutes.includes(page))return deskRender(page,marketCurrentScope());
   if(['movers','insights'].includes(page)&&typeof PROT!=='undefined'&&PROT&&!protUnlocked)return '<section class="jr-locked"><h1>'+jrPages[page][0]+'</h1>'+protLockScreen()+jrMove('overview')+'</section>';
-  const E=askingSoldEscape,titles={overview:'Market Overview',pricing:'Price Analysis',velocity:'Sales Velocity & Supply',corridors:'Growth Corridor Index',suburb:'Suburb Profile',registry:'Parcel Ledger',health:'Market Health',insights:'Market Insights',movers:'Market Movers',compare:'Market Comparison Tool'};
+  if(['insights','movers'].includes(page))return readProtected(page,marketCurrentScope());
+  const E=askingSoldEscape,titles={overview:'Market Overview',pricing:'Price Analysis',velocity:'Sales Velocity & Supply',corridors:'Growth Corridor Index',suburb:'Suburb Profile',registry:'Parcel Ledger',health:'Market Health',insights:'Market Insights',movers:'Rocket Ships & Fallen Angels',compare:'Market Comparison Tool'};
   const cell=marketCurrentScope(),data=marketData(cell),asking=marketData(cell,'listing'),ts=cell?.ts||marketEmptyTS(),filters=marketFilters();
   const scopeLabel=page==='compare'?'Each card selects its own state and market · source '+(filters.source||'all providers'):[filters.estate,filters.suburb,filters.corridor,filters.lga,filters.state||'All tracked states',filters.source].filter(Boolean).join(' · ');
   let body='';
@@ -8020,7 +8048,7 @@ function protLockScreen(){
   return `<div style="max-width:440px;margin:80px auto;text-align:center;padding:36px 30px;border:1px solid #d8d2c6;border-radius:14px;background:rgba(255,255,255,.55)">
     <span class="material-symbols-outlined" style="font-size:42px;opacity:.55">lock</span>
     <h2 style="margin:12px 0 6px">Restricted section</h2>
-    <p style="font-size:13px;opacity:.7;margin:0 0 18px;line-height:1.5">Market Movers and Insights are password-protected. Enter the access password to unlock them for this browser tab.</p>
+    <p style="font-size:13px;opacity:.7;margin:0 0 18px;line-height:1.5">Rocket Ships, Fallen Angels and Insights are password-protected. Enter the access password to unlock them for this browser tab.</p>
     <form onsubmit="return protSubmit(event)" style="display:flex;gap:8px;justify-content:center">
       <input id="protPw" type="password" placeholder="Password" autocomplete="current-password" style="padding:9px 12px;border:1px solid #c9c2b4;border-radius:8px;font-size:14px;width:190px" />
       <button type="submit" style="padding:9px 16px;border:none;border-radius:8px;background:#284335;color:#fff;font-size:14px;cursor:pointer">Unlock</button>
@@ -8104,7 +8132,7 @@ function renderMovers(){
   return `
   <div style="max-width:1240px">
     <div style="margin-bottom:6px"><span class="sc-label">Observed movement · sold basis</span></div>
-    <h1 style="margin:0 0 6px">Market Movers</h1>
+    <h1 style="margin:0 0 6px">Rocket Ships & Fallen Angels</h1>
     <div style="font-size:12.5px;opacity:.7;max-width:880px;line-height:1.55;margin-bottom:6px">
       The fastest genuine risers and genuine decliners in sold $/m² across all ${(R.suburbsUI||[]).length||948} tracked suburbs,
       decomposed into trailing 12-month windows. The lot-size chart is shown beside the rate chart so users can see whether the
