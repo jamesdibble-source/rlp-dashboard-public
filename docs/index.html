@@ -625,6 +625,173 @@ th{cursor:pointer;user-select:none}
 .rv-compare tbody th,.rv-compare tbody td{display:block;border:0;text-align:left;padding:0;overflow-wrap:anywhere}.rv-compare tbody th{grid-column:1/-1}.rv-compare tbody td:before{display:block;content:attr(data-label);font-size:11px;color:var(--rv-soft);font-weight:500}.rv-compare tbody td{font-size:14px;font-weight:600}.rv-executive .rv-open{min-height:43px;font-size:16px;width:100%}}
 @media(max-width:560px){.rv-quotes{gap:14px 8px}.rv-quotes>div{flex:1 1 112px}.rv-quotes>div.rv-controls{flex-basis:100%}.rv-quotes>div>strong{font-size:22px}.rv-stat,.rv-size,.rv-compare{padding:12px}.rv-stat>span,.rv-quotes small{font-size:12px}.rv-stat h3{font-size:13px}.rv-executive .rv-line{display:grid}.rv-stat>strong{font-size:24px}.rv-stat .rv-axis{font-size:10px}.rv-controls input{width:76px}.rv-controls select{padding-right:24px}.rv-compare tbody td{font-size:13px}.rv-executive .rv-line h2{font-size:22px}}
 </style>
+<style>
+
+#main.journey{--jr:#205d50;--ink-mute:#515c57;--ink-faint:#65716b;--rule-soft:#e6eeea;--jr-rule:#dbe2dd;--jr-paper:white}
+#nav .text-nav-i{color:#505b56!important;min-height:37px}
+#nav .text-nav-i.ac{color:#154a3e!important;background:#deece5!important;font-weight:650!important}
+#nav>div{color:#63716a!important;font-size:10px!important;letter-spacing:.1em!important}
+#main.journey #content{max-width:1550px;margin-inline:auto;width:100%;padding-bottom:95px}
+.journey #content :is(button,summary,select,a):focus-visible,#nav a:focus-visible{outline:3px solid #127969;outline-offset:2px}
+.journey .market-grid,.jr-pairs,.jr-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-block:18px}
+.journey .market-grid>*,.jr-pairs>*,.journey .canonical-market-page,.journey .market-card{min-width:0;max-width:100%}
+.journey .market-card,.jr-pairs>section,.jr-board,.jr-stats,.jr-bands{background:white;border:1px solid var(--jr-rule);border-radius:15px;padding:20px;box-shadow:0 2px 4px #193f3004;margin-block:14px}
+.journey .market-grid>.market-card,.jr-pairs>section{margin:0}
+.journey .market-chart{height:264px;margin-block:14px;position:relative;min-width:0;width:100%}
+.journey .market-chart-values summary,.journey .jr-note,.journey .jr-line>span,.jr-pairs span,.jr-stats small{font:450 13px/1.5 Geist,Arial,sans-serif;color:#53635e}
+.journey .jr-note{margin:10px 0 16px}
+.journey .market-chart-values summary{font-weight:550;cursor:pointer}
+.jr-line,.jr-links,.jr-tool,.jr-range,.jr-mobile label,.jr-pick,.jr-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.jr-line,.jr-mobile label,.jr-pick{justify-content:space-between}
+.jr-line{margin:24px 0 12px}
+.jr-board .jr-line{margin-top:0}
+.journey .jr-line h2,.journey .jr-line h1{font:500 clamp(24px,2vw,32px)/1.2 Georgia,serif;letter-spacing:-.035em;margin:0;color:#172e26}
+.jr-pairs{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.jr-pairs>section{display:flex;flex-direction:column;gap:8px;padding:16px;border-top:4px solid #206957}
+.jr-pairs>section:nth-child(2){border-top-color:#775491}
+.jr-pairs>section:nth-child(3){border-top-color:#b55d25}
+.jr-pairs>section:nth-child(4){border-top-color:#3265a2}
+.jr-stats{grid-template-columns:repeat(3,minmax(0,1fr));background:#edf4f0}
+.jr-stats>div{display:grid;gap:5px;padding:0 10px}
+.jr-stats strong,.jr-pairs strong{font:550 clamp(23px,2vw,32px)/1.2 Geist,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.045em;color:#12392f}
+.jr-stats span,.jr-pairs b,.jr-pick,.jr-mobile label{font-size:14px;font-weight:600;color:#254039}
+.journey :is(.jr-mobile,.jr-pairs,.jr-pick,.jr-actions,.jr-area) select,.journey .jr-area input{max-width:100%;min-width:0;min-height:42px;border:1px solid #ced9d3;background:white;color:#17322c;font:500 14px Geist,Arial,sans-serif;padding:8px 12px;border-radius:9px}
+.jr-pick{margin:12px 0;padding:16px;border-radius:12px;background:#e7f0eb}
+.jr-pick select{width:min(100%,390px)}
+.jr-mobile{display:none}
+.journey button.jr-next,.jr-tool button,.jr-range button,.jr-actions button,.jr-area button{border:1px solid #c5d6ce;border-radius:9px;padding:9px 14px;min-height:39px;font-size:13px;font-weight:550;color:#184d40;background:#fff;cursor:pointer}
+.jr-tool button[aria-pressed=true],.jr-range button[aria-pressed=true],.jr-actions button[aria-pressed=true],.journey button.jr-next:first-child,.jr-area button{background:#185445;color:white;border-color:#185445}
+.jr-range{gap:4px}
+.jr-links,.jr-tool,.jr-actions{margin:16px 0}
+.jr-board button{display:grid;width:100%;grid-template-columns:minmax(110px,23%) 1fr 78px;gap:14px;padding:10px 4px;text-align:left;font-size:14px;align-items:center;min-height:40px;color:#16483a}
+.jr-board button:hover,.jr-board button:focus-visible{background:#eff6f1}
+.jr-track{background:#f0f3ef;border-radius:5px;overflow:hidden;height:15px}
+.jr-track i{display:block;height:100%;background:#40806a;border-radius:4px}
+.jr-board b{text-align:right;font-variant-numeric:tabular-nums}
+.journey .macro-details.jr-fold{padding:10px 14px;margin:12px 0;background:white;border:1px solid #dde3de;border-radius:12px}
+.journey .jr-fold>summary{color:#2b5448;font-size:14px;padding:3px;cursor:pointer}
+.journey .market-table-wrap{max-width:100%;overflow:auto}
+.journey .market-table-wrap :is(td,th){font-size:13px;padding:11px 10px;font-variant-numeric:tabular-nums}
+.journey .market-table-wrap :is(th,td):first-child{position:sticky;left:0;background:white;z-index:1}
+.journey .market-table-wrap tr:hover td{background:#f0f6f3}
+.journey .market-card>.jr-caption{font:600 18px/1.4 Geist,Arial,sans-serif;color:#193a31;letter-spacing:-.025em}
+.journey .market-card>.jr-caption+p{font-size:13px;color:#5b6b63;line-height:1.5;margin:3px 0 10px}
+.journey .jr-area{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:16px 0}
+.jr-area label{font-size:13px;display:grid;gap:5px;font-weight:550}
+.jr-pairs>section.jr-add{border:1px dashed #abbdb3;background:#fafcf9;justify-content:center}
+.jr-pairs.jr-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jr-two>section{display:grid;grid-template-columns:1fr 2fr;align-items:center}
+.jr-two b{grid-column:1/-1}
+.journey .jr-two span{text-align:right}
+.journey .macro-scope-chips{flex-wrap:wrap}
+.journey .market-controls select{font-size:14px}
+.journey .jr-locked{padding-top:12px}
+.journey .jr-locked>div{margin:26px auto!important}
+.journey .jr-locked h1{font:500 29px Georgia,serif;text-align:center}
+@media(max-width:1100px){.jr-pairs{grid-template-columns:repeat(2,minmax(0,1fr))}.journey .market-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:850px){
+.journey .jr-mobile{display:block;margin:0 0 12px}
+.journey .jr-mobile select{width:69%;min-height:40px}
+.journey .market-card,.jr-board,.jr-stats,.jr-pairs>section{padding:13px}
+.journey .market-chart{height:225px}
+.journey .jr-stats{gap:14px;grid-template-columns:1fr}
+.jr-stats>div{grid-template-columns:1fr auto;padding:0}
+.jr-stats small{grid-column:1/-1}
+.jr-pairs,.jr-pairs.jr-two{grid-template-columns:minmax(0,1fr)}
+.jr-board button{font-size:13px;gap:7px;grid-template-columns:112px 1fr 58px}
+.journey .jr-line h2{font-size:23px}
+.journey .market-table-wrap :is(th,td):first-child{white-space:normal;min-width:103px;max-width:132px}
+.journey .macro-scope-chips button{padding:8px 11px;min-height:38px}
+.journey .jr-fold{min-width:0;overflow-wrap:anywhere}
+.journey .jr-locked form{flex-wrap:wrap}
+.journey .jr-locked input{min-width:0}
+.journey .jr-locked>div{padding:24px 16px!important}
+.journey .market-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.journey .jr-area label{max-width:100%}
+}
+.jr-search{width:min(100%,440px);position:relative}.jr-search input{width:100%}
+#jr-options{max-height:280px;overflow:auto;padding:6px;background:white;border:1px solid #cfdad6;border-radius:12px;box-shadow:0 10px 28px #15292418;position:absolute;top:100%;z-index:25;width:100%}
+#jr-options button{background:white;color:#174337;width:100%;display:block;text-align:left;border:0}
+#jr-options button:hover,#jr-options button:focus{background:#e3efe8}
+#jr-options small,.jr-tags small{display:block;font-size:12px;color:#576665;font-weight:450}
+.jr-tags{display:flex;gap:8px;flex-wrap:wrap}
+.jr-tags div{display:flex;align-items:center;border-radius:8px;background:white;border:1px solid #dae2de;border-left:5px solid var(--place);max-width:100%}
+.jr-tags button{text-align:left;padding:8px 11px;cursor:pointer;font-size:14px;font-weight:600;line-height:1.4}
+.jr-tags button+button{font-size:19px;color:#52645f}
+.jr-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.jr-meters{background:white;border:1px solid #dbe2de;border-radius:14px;padding:16px}
+.jr-meters h3{font-size:16px;font-weight:600;margin:0 0 9px}
+.jr-meters button{display:grid;grid-template-columns:1fr auto 60px;align-items:center;font-size:13px;text-align:left;gap:5px;width:100%;padding:8px 0;cursor:pointer;font-variant-numeric:tabular-nums}
+.jr-meters button:hover{background:#edf4f0}
+.jr-meters button>:nth-child(3){text-align:right}
+.jr-meters i,.jr-meters em{display:block;height:7px;border-radius:4px}
+.jr-meters i{grid-column:1/-1;background:#edf1ee}
+@media(max-width:1180px){.jr-trio{grid-template-columns:1fr}.jr-meters button{grid-template-columns:minmax(0,1fr) auto 60px}}
+
+
+#main.journey .canonical-market-page{--rv-ink:#203d35;--rv-rule:#dce2da;--rv-soft:#56645e;display:block;min-width:0}
+#main.journey .macro-head{margin:0 0 12px;display:grid;grid-template-columns:1fr auto;column-gap:15px;align-items:center}
+#main.journey .macro-head .macro-breadcrumb,#main.journey .macro-head .coverage-cue{grid-column:1/-1}
+#main.journey .macro-head h1{margin:4px 0;font-weight:520}
+#main.journey .macro-scope-chips{margin:0}
+#main.journey .macro-coverage{margin:3px 0;grid-column:1/-1}
+#main.journey .coverage-cue{margin:7px 0 0;padding:6px 12px}
+#main.journey .rv-size{margin:14px 0}
+#main.journey .rv-controls button{color:white;background:#184c40}
+#main.journey .rv-pulse{margin-top:12px}
+#main.journey .jr-stats{margin:14px 0}
+#main.journey .jr-line{margin:17px 0 12px}
+#main.journey .jr-note{margin:8px 0 10px}
+#main.journey .market-grid{margin:12px 0}
+#main.journey .jr-fold{padding:7px 12px}
+#main.journey .jr-fold>summary{font-weight:550}
+.jr-locked{text-align:center}
+.journey .market-actions button{border-radius:8px;font-size:13px;font-weight:500;padding:10px}
+.journey .market-actions button[aria-pressed=true]{color:white;background:#205849}
+.journey .jr-area .jr-clear{background:#fff;color:#365549;border:1px solid #d1ddd6}
+.journey .jr-area{margin:8px 0 12px}
+.journey .jr-area .jr-search input:focus{box-shadow:0 0 0 3px #daede4}
+.journey .jr-tags div{background:#fff}
+.journey .jr-tags button:hover{background:#e6efec}
+.journey .jr-meters button span:first-child{line-height:1.25}
+.journey .market-chart-values summary{min-height:26px}
+#main.journey .market-card>.jr-caption{padding-right:26px}
+#main.journey .market-card>.jr-caption+p{margin:3px 0 6px}
+.journey .market-card .market-empty{line-height:1.5}
+.journey .jr-area #jr-options button:hover{background:#e4efe9}
+.journey .jr-area #jr-options button:focus-visible{outline-offset:-3px}
+@media(max-width:1150px){
+#main.journey .macro-head{display:block}
+#main.journey .macro-head h1{margin-bottom:8px}
+}
+@media(max-width:680px){
+#main.journey #content{padding-top:10px!important}
+#main.journey .macro-head h1{font-size:24px;margin:4px 0 8px}
+#main.journey .macro-head .macro-scope-chips{display:grid;grid-template-columns:repeat(5,auto);gap:4px}
+#main.journey .macro-head .macro-scope-chips button{font-size:12px;padding:6px;min-height:34px}
+#main.journey .macro-head .macro-scope-chips button:first-child{grid-row:span 2}
+#main.journey .macro-head .coverage-cue{padding:6px 8px;font-size:12px;margin:4px 0}
+#main.journey .macro-head .macro-coverage{font-size:12px}
+#main.journey .jr-mobile{margin-bottom:9px}
+#main.journey .jr-area{display:grid;grid-template-columns:1fr auto}
+#main.journey .jr-area .jr-search{width:100%;grid-column:1/-1}
+#main.journey .jr-tags{gap:5px}
+#main.journey .jr-tags div{flex:1 1 45%;justify-content:space-between}
+#main.journey .jr-tags button{font-size:13px;padding:6px}
+#main.journey .jr-tags button+button{font-size:18px;padding:8px 11px}
+#main.journey .jr-tags small{font-size:11px}
+#main.journey .market-grid{gap:12px}
+#main.journey .jr-stats{gap:10px}
+#main.journey .jr-stats>div{align-items:center}
+#main.journey .jr-stats>div small{font-size:12px}
+#main.journey .market-card>.jr-caption{font-size:17px}
+#main.journey #topHeader{padding-top:5px!important;padding-bottom:5px!important}
+#main.journey .jr-pick select{width:100%}
+#main.journey .jr-note{font-size:12px}
+#main.journey .jr-meters button{min-height:44px}
+}
+
+</style>
 </head>
 <body class="theme-clean mode-compact num-sans h-screen overflow-hidden">
 
@@ -1200,6 +1367,197 @@ function getPriorityCorridors(available,max){
   for(const cor of available){if(out.length>=max)break;if(!out.includes(cor))out.push(cor);}
   return out.slice(0,max);
 }
+
+// Shared market navigation. Secondary tools keep the same exact market.
+const jrPages={
+ overview:['Overview','Read the market'], pricing:['Pricing','Read the market'],velocity:['Sales velocity','Read the market'],health:['Market health','Read the market'],compare:['Compare markets','Read the market'],
+ corridors:['Growth areas','Explore places'],suburb:['Suburb profile','Explore places'],registry:['Lot registry','Explore places'],
+ coverage:['Data coverage','Evidence'],movers:['Market movers','Restricted'],insights:['Insights','Restricted']
+};
+function jrMove(name){return '<button class="jr-next" data-page="'+name+'" onclick="go(this.dataset.page)">'+jrPages[name][0]+' <span aria-hidden="true">→</span></button>'}
+function jrNav(page){
+ const jump=Object.entries(jrPages).map(([id,[name]])=>'<option value="'+id+'"'+(id===page?' selected':'')+'>'+name+'</option>').join('');
+ return '<div class="jr-mobile"><label>Explore<select id="jr-jump" onchange="go(this.value)">'+jump+'</select></label></div>'
+}
+function jrFold(label,html){return '<details class="macro-details jr-fold"><summary>'+label+'</summary>'+html+'</details>'}
+function jrTools(page){
+ return jrFold('Change location, source or detailed history',marketControls(page)+'<div class="jr-tool">Detailed tables and charts '+['listing','sold','both'].map((m,i)=>'<button aria-pressed="'+(viewMode===m)+'" onclick="setView(\''+m+'\')">'+['For sale','Sold','Both'][i]+'</button>').join('')+'</div><p>Overview trends always show recorded sales by month. These settings apply to detailed breakdowns where indicated.</p>')
+}
+function jrKey(label,value,note){return '<div><span>'+label+'</span><strong>'+askingSoldEscape(String(value??'—'))+'</strong><small>'+note+'</small></div>'}
+function jrStats(...items){return '<section class="jr-stats">'+items.join('')+'</section>'}
+function jrNumber(n){return Number.isFinite(n)?n.toLocaleString('en-AU',{maximumFractionDigits:1}):'—'}
+function jrLine(label,caption){return '<div class="jr-line"><h2>'+label+'</h2><span>'+caption+'</span></div>'}
+function jrPeriod(){
+ return '<div class="jr-range" role="group" aria-label="Trend length">'+[6,13,25].map((n,i)=>'<button aria-pressed="'+((marketUi.jrMonths||13)===n)+'" onclick="marketUi.jrMonths='+n+';render()">'+['6 months','1 year','2 years'][i]+'</button>').join('')+'</div>'
+}
+function jrTrend(items,key,title,note){
+ const months=Array.from({length:marketUi.jrMonths||13},(_,i)=>rlpMonth(marketAsOf(),(marketUi.jrMonths||13)-1-i))
+ const series=items.map(({cell,name})=>{
+   const map=new Map()
+   for(const p of cell?.ts?.soldMonthly||[])map.set(p.m,map.has(p.m)?null:p)
+   return {label:name,data:months.map(m=>rlpMetric(map.get(m),key)),_currency:['medPrice','medRate'].includes(key),_unit:key==='medSize'?' m²':key==='medRate'?' /m²':''}
+ })
+ return marketChart(title,note,months.map(m=>rlpDate(m,true)),series,key==='count'?'bar':'line')
+}
+function jrHistory(cell,keys){
+ const spec={
+ medPrice:['Median sold price','Per lot · all reported sizes','Sold price'],
+ medRate:['Sold rate per m²','Median of individual reported land rates','Sold $/m²'],
+ count:['Recorded sales','Transactions by month, including resales','Sales'],
+ medSize:['Median sold lot size','Reported area of sold lots','Lot size']
+ }
+ return '<div class="jr-line"><h2>Monthly trends</h2>'+jrPeriod()+'</div><div class="market-grid">'+keys.map(k=>jrTrend([{cell,name:spec[k][2]}],k,...spec[k].slice(0,2))).join('')+'</div><p class="jr-note">Only closed months are shown. A gap means there is no usable figure. Recent records may be incomplete. Prices, rates and sizes require at least five distinct lots.</p>'
+}
+function jrAreas(cell,dim,field,label){
+ const seen=new Set(),rows=marketGroupRows(cell,dim,'listing').filter(x=>{
+ const k=JSON.stringify([x.state,x[dim]])
+ if(!x[dim]||x[dim]==='Unknown'||seen.has(k)||!Number.isFinite(x[field]))return false
+ seen.add(k);return true
+ }).sort((a,b)=>b[field]-a[field]).slice(0,8)
+ if(!rows.length)return ''
+ const max=Math.max(1,...rows.map(x=>x[field])),E=askingSoldEscape
+ return '<section class="jr-board">'+jrLine(label,'Top '+rows.length+' · select a place')+rows.map(r=>'<button data-field="'+dim+'" data-state="'+E(r.state||cState||'')+'" data-place="'+E(r[dim])+'" onclick="jrPlace(this.dataset)"><span>'+E(r[dim])+(r.state&&!cState?' · '+E(r.state):'')+'</span><span class="jr-track"><i style="width:'+100*r[field]/max+'%"></i></span><b>'+jrNumber(r[field])+' ›</b></button>').join('')+'</section>'
+}
+function jrPlace({field,state,place}){
+ const before=navSnapshot()
+ if(state)cState=state
+ if(field==='suburb'){
+  marketUi.estate=null
+  const inArea=(!marketUi.corridor&&!marketUi.lga)||coverageAudit().rows.some(r=>r.state===cState&&r.suburb===place&&(!marketUi.corridor||marketUi.corridor===r.corridor)&&(!marketUi.lga||marketUi.lga===r.lga))
+  if(!inArea)Object.assign(marketUi,{corridor:null,lga:null})
+  setActiveSuburbName(place,cState);pg='suburb'
+ }
+ else if(field==='estate'&&activeSub){marketUi.estate=place;pg='suburb'}
+ else if(field==='corridor'||field==='lga'){
+ setActiveSuburbName(null);Object.assign(marketUi,{corridor:null,lga:null,estate:null,[field]:place});pg='corridors'
+ }else return
+ commitNavChange(before);syncNavigationChrome();render()
+}
+function jrPick(cell){
+ const E=askingSoldEscape
+ const rows=marketGroupRows(cell,'suburb','listing').filter(r=>r.suburb&&r.state&&r.suburb!=='Unknown').sort((a,b)=>a.suburb.localeCompare(b.suburb))
+ return '<label class="jr-pick">Choose a suburb<select id="jr-suburb" onchange="if(this.value)jrPlace(this.selectedOptions[0].dataset)"><option value="">'+(rows.length?'Select from '+rows.length+' suburbs':'No suburbs with exact data')+'</option>'+rows.map((r,i)=>'<option value="'+(i+1)+'" data-field="suburb" data-place="'+E(r.suburb)+'" data-state="'+E(r.state)+'">'+E(r.suburb)+' · '+E(r.state)+'</option>').join('')+'</select></label>'
+}
+function jrSupply(cell,page){
+ const t=marketData(cell,'listing').totals||{},last=rlpMonths(cell,marketAsOf())[12],count=rlpMetric(last,'count')
+ const dim=activeSub?'estate':marketUi.corridor||marketUi.lga?'suburb':'corridor'
+ const stock=jrKey('Active listings',jrNumber(t.listings),'Priced and unpriced lots')
+ const pace=jrKey('Months of stock',jrNumber(t.months_stock),'Active lots ÷ observed monthly sales pace')
+ return (page==='health'?jrStats(stock,pace,jrKey('Days to sale',jrNumber(t.observed_days_to_sale??t.median_dom),'Median where dates are available')):
+ jrStats(jrKey('Recorded sales',jrNumber(count),rlpDate(rlpMonth(marketAsOf(),0),true)),jrKey('Sales over 12 months',jrNumber(t.sold_12m),'Recorded transactions including resales'),stock))+
+ '<p class="jr-note">Missing sales can depress recorded volume and inflate months of stock. Counts do not measure absorption.</p>'+
+ jrHistory(cell,page==='health'?['medRate','medSize']:['count','medPrice'])+
+ jrAreas(cell,dim,page==='health'?'listings':'sold_12m',page==='health'?'Where is land for sale?':'Most recorded sales in 12 months')
+}
+const jrColours=['#196452','#795199','#ba561e','#285fa0','#a12b55','#746011']
+function jrOptions(){
+ const rows=coverageAudit().rows,opts=new Map()
+ const add=(state,field,v,context='')=>{
+ if(!v||v==='Unknown')return
+ const key=JSON.stringify([state,field,v]),type={state:'State',corridor:'Growth area',suburb:'Suburb',lga:'LGA',national:'Country'}[field]
+ opts.set(key,{name:v,caption:[type,state!==v?state:'',context].filter(Boolean).join(' · '),filters:field==='national'?{}:{state,[field]:v}})
+ }
+ add(null,'national','Australia')
+ for(const state of R.stateList||[])add(state,'state',state)
+ for(const r of rows){add(r.state,'corridor',r.corridor);add(r.state,'lga',r.lga);add(r.state,'suburb',r.suburb,[r.postcode,r.corridor].filter(Boolean).join(' · '))}
+ return Array.from(opts.values())
+}
+function jrFocusId(opts){
+ const f=marketFilters(),key=f.suburb?'suburb':f.corridor?'corridor':f.lga?'lga':f.state?'state':'national'
+ return opts.findIndex(o=>key==='national'?!o.filters.state:o.filters.state===f.state&&o.filters[key]===f[key])
+}
+function jrSearch(v){
+ const q=v.trim().toLowerCase(),E=askingSoldEscape
+ const matches=jrOptions().map((o,i)=>({...o,i})).filter(o=>!marketUi.jrChoice.includes(o.i)&&q.split(/\s+/).every(word=>(o.name+' '+o.caption).toLowerCase().includes(word))).sort((a,b)=>Number(!a.name.toLowerCase().startsWith(q))-Number(!b.name.toLowerCase().startsWith(q))||a.name.localeCompare(b.name))
+ const box=document.getElementById('jr-options')
+ box.innerHTML=matches.slice(0,32).map(o=>'<button type="button" onclick="jrChange('+o.i+')">'+E(o.name)+' <small>'+E(o.caption)+'</small></button>').join('')||'<p>No match. Try a suburb, state or growth area.</p>'
+ box.hidden=!q
+}
+function jrChange(i,del=false){
+ const a=marketUi.jrChoice
+ if(del)marketUi.jrChoice=a.filter(v=>v!==i)
+ else if(!a.includes(i)&&a.length<6)a.push(i)
+ render()
+ document.getElementById('jr-find')?.focus({preventScroll:true})
+}
+function jrOpen(i){
+ const o=jrOptions()[i],before=navSnapshot(),f=o.filters
+ cState=f.state||null;setActiveSuburbName(f.suburb||null,cState)
+ Object.assign(marketUi,{lga:f.lga||null,corridor:f.corridor||null,estate:null})
+ pg=f.suburb?'suburb':f.corridor||f.lga?'corridors':'overview'
+ commitNavChange(before);syncNavigationChrome();render()
+}
+function jrCompare(){
+ const opts=jrOptions(),here=jrFocusId(opts),E=askingSoldEscape
+ if(!marketUi.jrChoice){
+ const other=opts.findIndex((o,i)=>i!==here&&o.caption==='State'&&o.name===(cState||'VIC'))
+ marketUi.jrChoice=[here,other].filter(i=>i>=0)
+ }
+ const arr=marketUi.jrChoice,cur=arr.map((i,j)=>{
+ const o=opts[i],filters={...o.filters,source:marketUi.source},cell=marketResolveScope(filters)
+ const name=o.name+(o.filters.state&&o.name!==o.filters.state?' · '+o.filters.state:'')
+ return {i,j,name,filters,cell,caption:o.caption}
+ })
+ const isQ=marketUi.jrQuarter!==false,day=marketAsOf(),end=rlpMonth(day,0),m=Number(end.slice(5)),year=Number(end.slice(0,4))
+ const anchor=year*12+m-1-(isQ?m%3:0),step=isQ?3:1
+ const keys=Array.from({length:isQ?9:13},(_,i)=>{const x=anchor-step*((isQ?8:12)-i);return isQ?Math.floor(x/12)+'-Q'+(1+Math.floor(x%12/3)):Math.floor(x/12)+'-'+String(x%12+1).padStart(2,'0')})
+ const rows=cur.map(o=>{
+ const pts=isQ?o.cell?.ts?.sold:o.cell?.ts?.soldMonthly
+ const map=new Map()
+ for(const p of pts||[]){const k=(p.m||p.q||'').replace(/^(\d{4})[ -]?Q(\d)$/,'$1-Q$2');map.set(k,map.has(k)?null:p)}
+ return {...o,series:keys.map(k=>map.get(k))}
+ })
+ const series=(key)=>rows.map(o=>({label:o.name,data:o.series.map(p=>rlpMetric(p,key)),_currency:key!=='count',_unit:key==='medRate'?' /m²':'',borderColor:jrColours[o.j],backgroundColor:jrColours[o.j]+(key==='count'?'cb':'18')}))
+ const period=isQ?'quarter':'month',labels=isQ?keys:keys.map(k=>rlpDate(k,true)),last=labels.at(-1)
+ const bar=(key,label)=>{
+ const values=series(key),max=Math.max(1,...values.map(x=>x.data.at(-1)||0))
+ return '<section class="jr-meters"><h3>'+label+'</h3>'+values.map((v,i)=>{
+ const a=v.data.at(-1),b=v.data.at(-2)
+ return '<button onclick="jrOpen('+rows[i].i+')"><span>'+E(v.label)+'</span><b>'+(key==='count'?jrNumber(a):rlpMoney(a))+'</b>'+rlpPct(a,b)+'<i><em style="background:'+jrColours[i]+';width:'+100*(a||0)/max+'%"></em></i></button>'
+ }).join('')+'</section>'
+ }
+ const chart=(k,label)=>marketChart(label,'Closed '+period+'s · all sizes',labels,series(k),k==='count'?'bar':'line')
+ const controls='<div class="jr-area">'+(arr.length<6?'<div class="jr-search"><input type="search" aria-label="Add a market" id="jr-find" oninput="jrSearch(this.value)" onkeydown="if(event.key===\'Escape\')this.nextElementSibling.hidden=true" placeholder="Add suburb, area, postcode or state…"><div id="jr-options" hidden></div></div>':'<span>Six markets selected. Remove one to add another.</span>')+(here>=0&&!arr.includes(here)&&arr.length<6?'<button onclick="jrChange('+here+')">+ '+E(opts[here].name)+'</button>':'')+'<button class="jr-clear" onclick="marketUi.jrChoice=[];render();document.getElementById(\'jr-find\').focus()">Clear</button></div>'
+ const chips='<div class="jr-tags">'+rows.map(o=>'<div style="--place:'+jrColours[o.j]+'"><button onclick="jrOpen('+o.i+')">'+E(o.name)+'<small>'+E(o.caption)+'</small></button><button aria-label="Remove '+E(o.name)+'" onclick="jrChange('+o.i+',true)">×</button></div>').join('')+'</div>'
+ return '<div class="jr-line"><h1>Compare markets</h1><div class="jr-range"><button aria-pressed="'+!isQ+'" onclick="marketUi.jrQuarter=false;render()">Monthly</button><button aria-pressed="'+isQ+'" onclick="marketUi.jrQuarter=true;render()">Quarterly</button></div></div>'+controls+chips+
+ (rows.length?jrLine(isQ?last.slice(-2)+' '+last.slice(0,4):last,'Change vs previous '+period+' · '+E(marketUi.source||'all sources'))+'<div class="jr-trio">'+bar('medRate','Sold $/m²')+bar('count','Recorded sales')+bar('medPrice','Median lot price')+'</div><p class="jr-note">Reported lot area only. Verified NSA is unavailable. A dash means insufficient evidence or no valid comparison. Sales history is incomplete. Select a name to explore the market.</p><div class="market-grid">'+chart('medRate','Rate per m²')+chart('count','Sales velocity')+chart('medPrice','Median lot price')+marketChart('Months of stock','Active lots ÷ trailing monthly sales pace',rows.map(o=>o.name),[{label:'Months',data:rows.map(o=>marketData(o.cell,'listing').totals?.months_stock??null)}],'bar')+'</div>'+rows.map(o=>jrFold(E(o.name)+' · coverage and market totals',marketCoverageCue(o.filters)+(o.cell?marketSummary(o.cell):'<p>No matching aggregate for this market and source.</p>'))).join('')+jrFold('Detailed comparison by period',jrComparisonDetail(rows)):'<p class="jr-note">Search above to compare up to six markets.</p>')+jrFold('Source and detailed history',marketControls('compare'))
+}
+
+function jrComparisonDetail(items){
+ const q=marketUi.period==='month'?'month':'quarter'
+ const labels=[...new Set(items.flatMap(i=>marketPoints(i.cell,'sold').map(p=>p.m||p.q)))].sort()
+ return '<div class="market-grid">'+[['medPrice','Sold price'],['medRate','Sold rate per m²'],['count','Recorded sales']].map(([key,label])=>marketChart(label,'Closed '+q+'s',labels,items.map(i=>({label:i.name,_currency:key!=='count',data:labels.map(k=>marketValue(marketPoints(i.cell,'sold').find(p=>(p.m||p.q)===k),key))})),key==='count'?'bar':'line')).join('')+'</div>'
+}
+function jrWrap(page,cell,body){
+ const f=marketFilters(),E=askingSoldEscape
+ let lead='',rest='',title=jrPages[page][0]
+ if(page==='compare')return '<div class="fi canonical-market-page" data-canonical-page="compare">'+body+jrMove('pricing')+jrMove('coverage')+'</div>'
+ const header=marketMacroHeader().replace('land market</span>',E(title)+'</span>')
+ const areas=page==='corridors',sub=page==='suburb'
+ if(!cell)lead=body+'<button class="jr-next" onclick="setStateFilter(null)">Clear all market filters</button>'
+ else if(page==='overview'){lead=body}
+ else if(page==='pricing'){
+ lead=rlpRetail(cell,'size')+jrHistory(cell,['medPrice','medRate'])+marketAllSizeOverview(cell)+rlpRetail(cell,'table')
+ rest=jrFold('Asking vs sold, distribution and price rankings',body)
+ }else if(page==='health'||page==='velocity'){
+ lead=jrSupply(cell,page)
+ rest=jrFold(page==='health'?'Cycle, time to sell and price coverage':'Quarterly volumes, stock and supply ledger',body)
+ }else if(areas||sub){
+ if(sub&&!activeSub)lead=jrPick(cell)+jrAreas(cell,'suburb','sold_12m','Suburbs by recorded sales · 12 months')+marketGroupTable(cell,'suburb','Browse suburbs')
+ else {
+ const dim=activeSub?'estate':f.corridor||f.lga?'suburb':'corridor'
+ lead=(sub?jrPick(marketResolveScope({state:cState,source:f.source})):!activeSub?jrAreas(cell,dim,'sold_12m',dim==='corridor'?'Growth areas by sales · 12 months':'Suburbs by sales · 12 months'):'')+
+ (sub?rlpPulse(cell):'')+jrHistory(cell,['medRate','count'])+rlpRetail(cell)+(activeSub?jrAreas(cell,'estate','listings','Estates by available lots'):'')
+ rest=jrFold('Full breakdown and specialist comparisons',body)
+ }
+ }else if(page==='registry'){
+ lead='<p class="jr-note">Browse grouped lots or switch to portal records. Licensed sales are shown only in aggregate.</p>'+body
+ }else lead=body
+ const next={overview:['pricing','velocity','corridors'],pricing:['compare','velocity'],velocity:['health','corridors'],health:['compare','coverage'],corridors:['suburb','pricing'],suburb:['pricing','registry'],registry:['coverage','overview']}[page]||['overview']
+ return '<div class="fi canonical-market-page" data-canonical-page="'+E(page)+'">'+header+(page==='overview'&&cell?'':jrTools(page))+lead+'<div class="jr-links">'+next.map(jrMove).join('')+'</div>'+rest+'</div>'
+}
+
+
 const pages=[
   // READ THE MARKET — top-level synthesis
   {id:'insights',icon:'auto_awesome',label:'Insights',section:'Read the market'},
@@ -1217,6 +1575,8 @@ const pages=[
   {id:'coverage',icon:'fact_check',label:'Data Coverage',section:'Raw data'}
 ];
 
+pages.sort((a,b)=>Object.keys(jrPages).indexOf(a.id)-Object.keys(jrPages).indexOf(b.id));
+for(const p of pages){if(jrPages[p.id])[p.label,p.section]=jrPages[p.id]}
 let activeSub=null; // currently selected suburb name (null = show all)
 let navBackStack=[],navForwardStack=[];
 
@@ -1357,7 +1717,7 @@ function syncNavigationChrome(){
   document.querySelectorAll('.text-nav-i').forEach(el=>{
     const id=el.dataset.id;
     const a=id===pg;
-    el.classList.toggle('ac',a);
+    el.classList.toggle('ac',a);if(a)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
     el.style.fontWeight=a?600:450;
     el.style.color=a?'var(--ink)':'var(--ink-mute)';
     el.style.background=a?'var(--rule-soft)':'transparent';
@@ -1538,7 +1898,7 @@ function setActiveSuburbName(name,state){
 
 function selectSuburb(name,state){
   const before=navSnapshot();
-  if(typeof marketUi!=='undefined')marketUi.estate=null;
+  if(typeof marketUi!=='undefined')Object.assign(marketUi,{estate:null,corridor:null,lga:null});
   setActiveSuburbName(name,state);
   commitNavChange(before);
   renderSubBadge();
@@ -1546,6 +1906,7 @@ function selectSuburb(name,state){
 }
 
 function openSuburb(name,page,state){
+  if(canonicalMarketEnabled())Object.assign(marketUi,{lga:null,corridor:null});
   const before=navSnapshot();
   if(typeof marketUi!=='undefined')marketUi.estate=null;
   setActiveSuburbName(name,state);
@@ -1842,7 +2203,7 @@ function navShortLabel(label){
 (function renderNav(){
   const groups = {};
   for (const p of pages) (groups[p.section] = groups[p.section] || []).push(p);
-  const order = ['Read the market','Drill in','Raw data'];
+  const order = ['Read the market','Explore places','Evidence','Restricted'];
   let html = '';
   order.forEach((sec, i) => {
     if (!groups[sec]) return;
@@ -1861,13 +2222,7 @@ function navShortLabel(label){
 function go(p){
   if(!pages.find(x=>x.id===p))return;
   const before=navSnapshot();
-  if(p==='corridors'&&typeof marketUi!=='undefined'){
-    // Sidebar discovery starts at its deliberate state/source, never at a
-    // previously selected suburb or estate. Explicit area drills use their
-    // own path and keep the selected area.
-    setActiveSuburbName(null);
-    Object.assign(marketUi,{corridor:null,lga:null,estate:null,macroPeer:null});
-  }
+  if(p==='coverage'&&canonicalMarketEnabled()){marketOpenCoverage(marketFilters());return;}
   pg=p;
   commitNavChange(before);
   syncNavigationChrome();
@@ -4023,11 +4378,15 @@ function marketSummary(cell){
   const cohort=t.native_general_policy?marketNumber(t.native_source_assessed_sale_events)+' reviewed native source-assessed sale events; '+marketNumber(t.native_unknown_sale_type_events)+' with unreported Sale Type (general only). '+(t.native_qualification_count_reason?'Subgroup counts below five distinct properties are withheld. ':''):marketNumber(t.source_assessed_sale_events)+' source-assessed SA Urban sale events; ';
   return '<div class="market-stats">'+marketMetric('Physical lots',marketNumber(t.inventory_total),'One current state per physical lot')+marketMetric('Active listings',marketNumber(t.listings),'Includes unpriced current inventory')+marketMetric('Sale events',marketNumber(t.sold),'Includes genuine resales')+marketMetric('Median price',marketNumber(t.med_price,'$'),basis)+marketMetric('Median $/m²',marketNumber(t.med_rate,'$'),basis)+marketMetric('Median lot size',marketNumber(t.med_size,'',' m²'),basis)+'</div><p class="market-basis">'+askingSoldEscape(t.general_market_basis||'General reported market observations; greenfield qualification is separate.')+' '+askingSoldEscape(cohort)+askingSoldEscape(marketNumber(t.native_held_or_excluded_events))+' native events held or excluded in this scope. Reported date bases: '+askingSoldEscape(Object.entries(t.sold_date_basis_counts||{}).map(([key,n])=>key+' '+n).join(' · ')||'none')+'.</p>';
 }
-function marketCard(title,subtitle,body){return '<section class="v5-card market-card" data-market-card="'+askingSoldEscape(title)+'">'+sec(askingSoldEscape(title),askingSoldEscape(subtitle||''))+body+'</section>';}
+function marketCard(title,subtitle,body){return '<section class="v5-card market-card" data-market-card="'+askingSoldEscape(title)+'">'+'<h3 class="jr-caption">'+askingSoldEscape(title)+'</h3><p>'+askingSoldEscape(subtitle||'')+'</p>'+body+'</section>';}
 function marketChart(title,subtitle,labels,datasets,type,options){
-  const E=askingSoldEscape,id='market-chart-'+(++_chartIdCounter),palette=['#513561','#486456','#8b5e3c','#1b1c17','#a69070','#6a4c7a'];
-  const ds=datasets.map((s,i)=>({...s,label:String(s.label||''),data:s.data.map(v=>typeof v==='number'&&Number.isFinite(v)?v:null),borderColor:s.borderColor||palette[i%palette.length],backgroundColor:s.backgroundColor||palette[i%palette.length]+(type==='line'?'22':'bb'),borderWidth:2,pointRadius:type==='line'?2:0,tension:0,spanGaps:false,fill:false}));
+  const E=askingSoldEscape,id='market-chart-'+(++_chartIdCounter),palette=jrColours;
+  const ds=datasets.map((s,i)=>({...s,label:String(s.label||''),data:s.data.map(v=>typeof v==='number'&&Number.isFinite(v)?v:null),borderColor:s.borderColor||palette[i%palette.length],backgroundColor:s.backgroundColor||palette[i%palette.length]+(type==='line'?'22':'bb'),borderWidth:type==='line'?2.6:0,pointRadius:type==='line'?2.6:0,pointHoverRadius:5,borderRadius:5,tension:0,spanGaps:false,fill:false}));
   const config={type:type||'line',data:{labels,datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:true,labels:{font:{family:'Geist',size:10}}},tooltip:{callbacks:{label:item=>item.dataset.label+': '+marketNumber(item.raw,item.dataset._currency?'$':'',item.dataset._unit||'')+(item.dataset._counts?' · '+item.dataset._counts[item.dataIndex]+' '+(item.dataset._countLabel||'events / observations'):'')}}},scales:{x:{grid:{display:false},ticks:{maxTicksLimit:12,font:{size:10}}},y:{beginAtZero:type!=='line',ticks:{font:{size:10}}}},...options}};
+  const sc=config.options.scales;
+  config.options.plugins.legend.labels={color:'#314942',font:{family:'Geist,Arial',size:12},usePointStyle:true,pointStyle:'circle',boxWidth:8,boxHeight:8,padding:12};
+  if(sc.x){sc.x.ticks={...sc.x.ticks,autoSkip:true,maxTicksLimit:innerWidth<650?4:8,font:{size:12},maxRotation:25,color:'#53665f'};sc.x.grid={display:false}}
+  if(sc.y){sc.y.grid={color:'#e5ebe8'};sc.y.ticks={...sc.y.ticks,font:{size:12},color:'#53665f',maxTicksLimit:6,callback:v=>(ds.every(d=>d._currency)?'$':'')+Number(v).toLocaleString('en-AU',{notation:'compact',maximumFractionDigits:2})}}
   const hasData=ds.some(s=>s.data.some(v=>v!=null));
   if(hasData)window._pendingCharts.push({key:id,canvasId:id,config});
   const table='<details class="market-chart-values"><summary>Read exact chart values</summary><div class="market-table-wrap"><table><thead><tr><th scope="col">Period / group</th>'+ds.map(s=>'<th scope="col">'+E(s.label)+'</th>').join('')+'</tr></thead><tbody>'+labels.map((label,i)=>'<tr><th scope="row">'+E(label)+'</th>'+ds.map(s=>'<td>'+E(marketNumber(s.data[i],s._currency?'$':'',s._unit||''))+(s._counts?'<br>'+E(s._counts[i])+' '+E(s._countLabel||'events / observations'):'')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>';
@@ -4053,11 +4412,12 @@ function marketGroupTable(cell,dimension,title,mode){
   return marketCard(title||'Market ledger',marketModeLabel()+' · aggregate cohorts; Unknown geography retained',table+'<p>'+rows.length+' of '+all.length+' groups · <button onclick="marketUi.showAll=!marketUi.showAll;render()">'+(marketUi.showAll?'Show first 30':'Show all')+'</button> · <label>Sort <select aria-label="Sort aggregate ledger" onchange="marketSetFilter(\'sort\',this.value)">'+['listings','sold_12m','med_rate','med_price','suburb'].map(k=>'<option value="'+k+'"'+(marketUi.sort===k?' selected':'')+'>'+E(k.replace(/_/g,' '))+'</option>').join('')+'</select></label></p>');
 }
 function marketOpenGroup(dimension,value,state){
-  if(dimension==='suburb'){openSuburb(value,'suburb',state||cState);return;}
+  if(['suburb','corridor','lga'].includes(dimension)&&value&&value!=='Unknown'){jrPlace({field:dimension,state:state==='undefined'||state==='null'?null:state,place:value});return;}
   marketSetFilter(dimension,value);
 }
 function marketRankChart(cell,dimension,field,title,mode){
   const direction=title==='Value Index'?-1:1;
+  if(title==='Value Index'||title==='Premium Index')title=(direction===1?'Highest':'Lowest')+' reported rates by suburb';
   const rows=marketGroupRows(cell,dimension,mode).sort((a,b)=>a[field]==null?1:b[field]==null?-1:direction*(b[field]-a[field]));
   const shown=marketUi.showAll?rows:rows.slice(0,30);
   return marketChart(title,marketModeLabel()+' · exact group values',shown.map(r=>r[dimension]+(dimension==='suburb'?' · '+r.state:'')),[{label:field.replace(/_/g,' '),data:shown.map(r=>r[field]),_currency:['med_price','med_rate'].includes(field)}],'bar');
@@ -4089,8 +4449,8 @@ function marketStock(cell){return marketRankChart(cell,'corridor',viewMode==='so
 function marketVolumes(cell){
   const ts=cell?.ts||marketEmptyTS(),quarters=marketPoints(cell,'sold','quarter'),labels=quarters.map(p=>p.q),names=Object.keys(ts.corridorSeries||{});
   const regional=cell?.regional,selected=marketUi.regional&&regional?names.filter(n=>regional.definition.priority.includes(n)):names;
-  const datasets=selected.map(name=>{const map=new Map(ts.corridorSeries[name].map(p=>[p.q,p]));return {label:name,data:labels.map(q=>map.get(q)?.count??0)};});
-  if(marketUi.regional&&regional){const map=new Map(regional.ts.sold.map(p=>[p.q,p]));datasets.push({label:'Regional',data:labels.map(q=>map.get(q)?.count??0),backgroundColor:'#8b5e3cbb'});}
+  const datasets=selected.map(name=>{const map=new Map(ts.corridorSeries[name].map(p=>[p.q,p]));return {label:name,data:labels.map(q=>map.get(q)?.count??null)};});
+  if(marketUi.regional&&regional){const map=new Map(regional.ts.sold.map(p=>[p.q,p]));datasets.push({label:'Regional',data:labels.map(q=>map.get(q)?.count??null),backgroundColor:'#8b5e3cbb'});}
   return marketChart('Quarterly Sold Volume','Separate sale events, including resales · unknown prices count · combined Regional replaces its constituent segments',labels,datasets,'bar',{scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true}}})
     +marketChart('Monthly Sold Volume','Last twelve complete months · current month excluded',((ts.soldMonthly||[]).filter(p=>marketIsComplete(p.m)).slice(-12)).map(p=>p.m),[{label:'Sale events',data:(ts.soldMonthly||[]).filter(p=>marketIsComplete(p.m)).slice(-12).map(p=>p.count)}],'bar');
 }
@@ -4124,7 +4484,7 @@ function marketNeighbours(){
     +marketChart('Neighbour Comparison','Reference '+(target?target.suburb+' · '+target.state:'unavailable')+' · current asking $/m²; unadjusted lot-size mix',ordered.slice(0,10).map(r=>r.suburb),[{label:'Median current asking $/m²',data:ordered.slice(0,10).map(r=>r.med_rate),_currency:true}],'bar');
 }
 function marketHealth(cell){
-  const data=marketData(cell,'listing'),t=data.totals||{},rows=marketPoints(cell,'sold'),latest=rows.at(-1),prior=rows.at(-2),change=key=>latest?.[key]!=null&&prior?.[key]>0?(latest[key]/prior[key]-1)*100:null;
+  const data=marketData(cell,'listing'),t=data.totals||{},rows=marketPoints(cell,'sold'),latest=rows.at(-1),prior=rows.at(-2),change=key=>marketMacroAdjacent(latest,prior)&&latest?.[key]!=null&&prior?.[key]>0?(latest[key]/prior[key]-1)*100:null;
   const h={avg_price:t.historical_5y_avg_price,avg_rate:t.historical_5y_avg_rate},dom=t.observed_days_to_sale??t.median_dom??null;
   return marketCard('Market Cycle Intelligence','Observed market indicators · '+marketUi.period+' changes use complete actual cohorts','<div class="market-stats">'+marketMetric('Rate momentum',marketNumber(change('medRate'),'','%'),'Latest versus prior complete period')+marketMetric('Lot-size change',marketNumber(change('medSize'),'','%'),'Latest versus prior complete period')+marketMetric('Sale-event change',marketNumber(change('count'),'','%'),'Separate events including resales')+marketMetric('Observed months of stock',marketNumber(t.months_stock),'Active lots ÷ (trailing 12m events ÷ 12)')+marketMetric('Observed days to sale',marketNumber(dom),'Observed listing start to achieved event; see date coverage')+'</div><p>'+askingSoldEscape(t.dom_reason||'True list dates and first-seen fallback are tracked separately; no missing durations are estimated.')+'</p><p>'+askingSoldEscape(marketNumber(t.dom_count)+' eligible durations · '+marketNumber(t.dom_basis?.reported_list_date)+' reported list dates · '+marketNumber(t.dom_basis?.first_observed)+' first-observed dates. Achieved dates prefer sale/contract date with labelled settlement fallback.')+'</p>')
     +marketChart('Historical Context','Current asking compared with the mean of actual eligible achieved events over the labelled historical window; no mean of period medians',['Lot price','$/m²'],[{label:'Current / historical difference',data:[h.avg_price>0&&t.med_price!=null?(t.med_price/h.avg_price-1)*100:null,h.avg_rate>0&&t.med_rate!=null?(t.med_rate/h.avg_rate-1)*100:null],_unit:'%'}],'bar')
@@ -4146,7 +4506,7 @@ function marketPortalDetails(){
 }
 function marketCompareSeries(selection,state,quarters){
   const split=selection.indexOf(':'),type=selection.slice(0,split),name=selection.slice(split+1),cell=marketResolveScope({state:state||null,source:marketUi.source,...(type==='sub'?{suburb:name}:type==='cor'?{corridor:name}:{})}),map=new Map((marketUi.period==='month'?cell?.ts?.soldMonthly||[]:cell?.ts?.sold||[]).map(p=>[p.m||p.q,p]));
-  return {quarters,price:quarters.map(q=>marketValue(map.get(q),'medPrice')),rate:quarters.map(q=>marketValue(map.get(q),'medRate')),volume:quarters.map(q=>cell?map.get(q)?.count??0:null),listings:cell?.data?.totals?.listings??null,sold12m:cell?.data?.totals?.sold_12m??null,monthsStock:cell?.data?.totals?.months_stock??null};
+  return {quarters,price:quarters.map(q=>marketValue(map.get(q),'medPrice')),rate:quarters.map(q=>marketValue(map.get(q),'medRate')),volume:quarters.map(q=>cell?map.get(q)?.count??null:null),listings:cell?.data?.totals?.listings??null,sold12m:cell?.data?.totals?.sold_12m??null,monthsStock:cell?.data?.totals?.months_stock??null};
 }
 function marketUpdateCompare(side,stateChanged){
   const state=document.getElementById('cmpState'+side)?.value||null,value=document.getElementById('cmpMarket'+side)?.value||null;
@@ -4389,8 +4749,9 @@ function renderDataCoverage(){
   }).join('')+'</tr>').join('')).join('');
   const snapshot=audit.valid?'<p class="coverage-snapshot"><strong>RP Data audit:</strong> '+E(audit.payload.snapshot.publishedImports)+' imports live · '+E(audit.payload.snapshot.assessedUnpublishedImports)+' assessed files not published · data as of '+E(coverageHumanDate(audit.asOf))+' · audit '+E(coverageHumanDate(audit.payload.auditAsOf))+'</p>':'<p class="coverage-warning" role="status">'+E(audit.reason)+' The current '+E(audit.rows.length)+'-suburb roster is retained; all cells are unverified.</p>';
   const focused=[coverageUi.suburb,coverageUi.lga,coverageUi.state].filter(Boolean).join(' · ');
+  const summary=jrStats(jrKey('Matching suburbs',jrNumber(filtered.length),'Selected geography'),jrKey('Published history',jrNumber(filtered.filter(r=>sources.some(s=>audit.quarters.some((q,i)=>coverageTuple(audit,r,s,i)[0]==='g'))).length),'Suburbs with a green quarter'),jrKey('Pending updates',jrNumber(filtered.filter(r=>sources.some(s=>audit.quarters.some((q,i)=>coverageTuple(audit,r,s,i)[1]&4))).length),'Suburbs awaiting publication'))
   const pager='<div class="coverage-pager"><span>'+E(filtered.length?((page-1)*size+1)+'–'+Math.min(page*size,filtered.length):'0')+' of '+E(filtered.length)+' matching suburbs · '+E(audit.rows.length)+' tracked in total'+(focused?' · '+E(focused):'')+'</span><button'+(page<=1?' disabled':'')+' onclick="coverageFilter(\'page\','+(page-1)+')">Previous</button><span>Page '+page+' of '+pagesCount+'</span><button'+(page>=pagesCount?' disabled':'')+' onclick="coverageFilter(\'page\','+(page+1)+')">Next</button></div>';
-  return '<div class="fi coverage-page" data-canonical-page="coverage"><header class="coverage-head"><h1>Data coverage</h1><p>'+E(audit.rows.length)+' tracked suburbs. Source windows are not a count of every market transaction.</p></header>'+snapshot+'<div class="coverage-legend"><span class="coverage-g">✓ Live = published source window</span><span class="coverage-o">◷ Pending = acquired, not live</span><span class="coverage-u">? Unverified = missing / uncertain history</span><span>* Current quarter is partial</span></div>'+controls+pager+'<div class="coverage-grid-scroll" tabindex="0" role="region" aria-label="Source-separated quarterly history; scroll horizontally"><table class="coverage-grid">'+header+'<tbody>'+(body||'<tr><td colspan="'+(audit.quarters.length+2)+'">No canonical suburb matches these filters. Clear filters or search another name.</td></tr>')+'</tbody></table></div>'+pager+'<p class="coverage-footnote">* Partial through '+E(coverageHumanDate(audit.asOf))+'. A closed calendar quarter can still have incomplete data. Grey cells with pending badges have an acquired refresh, but no verified local history; they are not observed zero sales. Source views overlap and must not be added.</p>'+coverageListingFreshness()+'<details class="macro-details"><summary>How to read this audit</summary><p>Each cell describes retained source windows for the named locality. A complete green quarter needs an admitted published source window containing that entire closed quarter. Partial windows, older observations awaiting membership recheck and gaps stay unverified. Pending refresh badges remain visible even where older observations exist. Deferred / planned work is labelled separately and is not acquired.</p><p>REA cells remain unverified because this audit has no admitted complete source-window history for REA. That does not mean its charts have no observations. Source-window status never certifies complete annual or full-market transactions.</p><p>The import counts are an audit snapshot matched to this publication. Use Windows & notes beside a suburb to see exact included dates, limitations and lifecycle labels. Estate views inherit only the actual suburb audit; unavailable geographic intersections are not replaced with wider coverage.</p></details></div>';
+  return '<div class="fi coverage-page" data-canonical-page="coverage"><header class="coverage-head"><h1>Data coverage</h1><p>'+E(audit.rows.length)+' tracked suburbs. Source windows are not a count of every market transaction.</p></header>'+summary+snapshot+'<div class="coverage-legend"><span class="coverage-g">✓ Live = published source window</span><span class="coverage-o">◷ Pending = acquired, not live</span><span class="coverage-u">? Unverified = missing / uncertain history</span><span>* Current quarter is partial</span></div>'+controls+pager+'<div class="coverage-grid-scroll" tabindex="0" role="region" aria-label="Source-separated quarterly history; scroll horizontally"><table class="coverage-grid">'+header+'<tbody>'+(body||'<tr><td colspan="'+(audit.quarters.length+2)+'">No canonical suburb matches these filters. Clear filters or search another name.</td></tr>')+'</tbody></table></div>'+pager+'<p class="coverage-footnote">* Partial through '+E(coverageHumanDate(audit.asOf))+'. A closed calendar quarter can still have incomplete data. Grey cells with pending badges have an acquired refresh, but no verified local history; they are not observed zero sales. Source views overlap and must not be added.</p>'+coverageListingFreshness()+'<details class="macro-details"><summary>How to read this audit</summary><p>Each cell describes retained source windows for the named locality. A complete green quarter needs an admitted published source window containing that entire closed quarter. Partial windows, older observations awaiting membership recheck and gaps stay unverified. Pending refresh badges remain visible even where older observations exist. Deferred / planned work is labelled separately and is not acquired.</p><p>REA cells remain unverified because this audit has no admitted complete source-window history for REA. That does not mean its charts have no observations. Source-window status never certifies complete annual or full-market transactions.</p><p>The import counts are an audit snapshot matched to this publication. Use Windows & notes beside a suburb to see exact included dates, limitations and lifecycle labels. Estate views inherit only the actual suburb audit; unavailable geographic intersections are not replaced with wider coverage.</p></details></div>';
 }
 // __COVERAGE_UI_END__
 
@@ -4406,7 +4767,7 @@ function marketMacroReset(level){
   else if(level==='state'){setActiveSuburbName(null);Object.assign(marketUi,{corridor:null,lga:null,estate:null,source:null,macroPeer:null});}
   else if(level==='area'){setActiveSuburbName(null);marketUi.estate=null;}
   else if(level==='suburb'){marketUi.estate=null;setActiveSuburbName(suburb,state);}
-  pg='overview';commitNavChange(before);syncNavigationChrome();render();
+  commitNavChange(before);syncNavigationChrome();render();
 }
 function marketMacroHeader(){
   const E=askingSoldEscape,f=marketFilters(),states=(R.stateList||[]).filter(s=>s&&s!=='Unknown');
@@ -4495,7 +4856,7 @@ function marketMacroDrill(dimension,value,state){
   if(dimension==='corridor'){setActiveSuburbName(null);Object.assign(marketUi,{corridor:value||null,lga:null,estate:null,macroPeer:null});}
   if(dimension==='suburb'){marketUi.estate=null;setActiveSuburbName(value,state||cState);}
   if(dimension==='estate'){if(!activeSub)return;marketUi.estate=value||null;}
-  pg='overview';commitNavChange(before);syncNavigationChrome();render();
+  pg=dimension==='corridor'?'corridors':'suburb';commitNavChange(before);syncNavigationChrome();render();
 }
 function marketMacroAreas(cell){
   const E=askingSoldEscape,f=cell.filters||{},dimension=!cState?'state':activeSub?'estate':f.corridor||f.lga?'suburb':'corridor';
@@ -4594,7 +4955,7 @@ function rlpChooseLot(input){
   marketUi.retailArea=size;commitNavChange(before);render();
   document.getElementById('rv-area')?.focus({preventScroll:true});
 }
-function rlpRetail(cell){
+function rlpRetail(cell,part){
   const E=askingSoldEscape,f=marketFilters(),asOf=marketAsOf(),period=rlpDate(rlpMonth(asOf,0),true);
   const band=marketUi.macroBand,days=marketUi.macroWindow,area=Number.isInteger(marketUi.retailArea)&&marketUi.retailArea>=band&&marketUi.retailArea<=band+49?marketUi.retailArea:band+49;
   const payload=askingSoldPayload(),groups=new Map();
@@ -4639,20 +5000,21 @@ function rlpRetail(cell){
   const controls='<div class="rv-controls"><form onsubmit="event.preventDefault();rlpChooseLot(this.elements.area)"><label for="rv-area">Lot size (m²)</label><div><input id="rv-area" type="number" name="area" min="1" max="2000" step="1" required value="'+area+'"><button type="submit">Apply</button></div></form><label>Sales window<select aria-label="Sales window" onchange="marketMacroDemandSelection(\'window\',this.value)">'+win+'</select></label></div>';
   const basis=co?.basis||askingSoldBasis({},payload);
   const estimate='<section class="rv-size"><div class="rv-line"><h2>What could '+area+' m² cost?</h2><span>'+range+' lots</span></div><div class="rv-quotes">'+controls+quote('sold','At the sold rate')+quote('asking','At the asking rate')+'</div><p>Illustrative prices use '+area+' m² × the median rate for '+range+' lots. Sales cover '+rlpDate(windowStart)+' to '+rlpDate(asOf)+' by '+E(basis.dateLabel)+'. '+E(basis.askingLabel)+' at the snapshot. Reported lot area does not establish net saleable area (NSA) or estate yield.</p></section>';
-  if(!dimension)return estimate;
-  return estimate+'<section class="rv-compare"><div class="rv-line"><h2>'+names[dimension]+'</h2><span>Choose a market to drill down</span></div><p>Ranked by sales in '+period+'. The last two columns compare '+range+' lots over '+days+' days against '+E(marketMacroLabel(f))+'.</p>'+(compare?'<div class="rv-scroll"><table><thead><tr><th scope="col">Market</th><th scope="col">Sales</th><th scope="col">Sold price</th><th scope="col">Sold $/m²</th><th scope="col">Rate vs 1y</th><th scope="col">Band $/m²</th><th scope="col">Band vs market</th></tr></thead><tbody>'+compare+'</tbody></table></div>':'<p>No comparable markets are available at this level.</p>')+(children.length>12?'<button class="rv-more" onclick="marketUi.showAll=!marketUi.showAll;render()">'+(marketUi.showAll?'Show first 12':'Show all '+children.length)+'</button>':'')+'<p>Sold prices and rates are medians. Yearly change uses all sizes. A lower or higher matched rate signals a relative discount or premium. Location, product and coverage can explain the difference. This is not a valuation.</p></section>';
+  if(part==='size')return estimate;
+  if(!dimension)return part==='table'?'':estimate;
+  return (part==='table'?'':estimate)+'<section class="rv-compare"><div class="rv-line"><h2>'+names[dimension]+'</h2><span>Choose a market to drill down</span></div><p>Ranked by sales in '+period+'. The last two columns compare '+range+' lots over '+days+' days against '+E(marketMacroLabel(f))+'.</p>'+(compare?'<div class="rv-scroll"><table><thead><tr><th scope="col">Market</th><th scope="col">Sales</th><th scope="col">Sold price</th><th scope="col">Sold $/m²</th><th scope="col">Rate vs 1y</th><th scope="col">Band $/m²</th><th scope="col">Band vs market</th></tr></thead><tbody>'+compare+'</tbody></table></div>':'<p>No comparable markets are available at this level.</p>')+(children.length>12?'<button class="rv-more" onclick="marketUi.showAll=!marketUi.showAll;render()">'+(marketUi.showAll?'Show first 12':'Show all '+children.length)+'</button>':'')+'<p>Sold prices and rates are medians. Yearly change uses all sizes. A lower or higher matched rate signals a relative discount or premium. Location, product and coverage can explain the difference. This is not a valuation.</p></section>';
 }
 function rlpExecutive(cell){
   return '<div class="rv-executive">'+rlpPulse(cell)+rlpRetail(cell)+'</div>';
 }
 function marketWholeMarketPage(cell,page){
   const f=marketFilters();
-  let body=rlpExecutive(cell)+'<details class="macro-details"><summary>Explore longer trends, inventory and lot sizes</summary>'+marketMacroPulse(cell)+marketMacroPriceContext(cell)+marketAllSizeOverview(cell)+marketMacroAreas(cell)+'</details>';
+  let body=(page==='overview'?rlpExecutive(cell):'')+'<details class="macro-details"><summary>Explore longer trends, inventory and lot sizes</summary>'+marketMacroPulse(cell)+marketMacroPriceContext(cell)+marketAllSizeOverview(cell)+marketMacroAreas(cell)+'</details>';
   if(page==='overview')body+=marketMacroLinks();
   if(page==='suburb')body+='<details class="macro-details"><summary>Estates and nearby suburbs</summary>'+marketGroupTable(cell,'estate','Land by estate','listing')+marketNeighbours()+'</details>';
   if(page==='corridors')body+='<details class="macro-details"><summary>All growth areas: inventory, prices and history</summary>'+marketGroupTable(cell,'corridor','Growth areas')+'<div class="market-grid">'+marketCorridorTrends(cell,'medPrice','Recorded sale prices by growth area')+marketCorridorTrends(cell,'medRate','Recorded land rates by growth area')+marketStock(cell)+'</div></details>';
   body+='<details class="macro-details" data-specialist-comparison="true"><summary>Compare similar lot sizes</summary><p>Optional like-for-like detail. These controls do not filter the whole-market charts or land-for-sale total above.</p>'+marketMacroDemand(cell)+renderAskingSoldComparison(page==='suburb'?'suburb':'pricing',marketComparisonContext(f))+'</details>';
-  body+='<details class="macro-details"><summary>Sources and market filters</summary>'+marketControls(page)+'</details>';
+  if(page==='overview')body+='<details class="macro-details"><summary>Sources and market filters</summary>'+marketControls(page)+'</details>';
   body+='<details class="macro-details"><summary>Distributions, incentives and longer-term history</summary><div class="market-grid">'+marketDensity(cell)+marketDistribution(marketData(cell),'priceDist','Price distribution')+marketDistribution(marketData(cell),'sizeDist','Size distribution')+marketTrend(cell,'Recorded price history','medPrice',{asking:true})+'</div>'+marketTitleAndIncentives(cell)+marketCapitalGrowth(cell)+'<p>Explicit advertised incentives are separate from asking-versus-sale gaps. A historical same-property price-cut series is not supplied.</p></details>';
   body+='<details class="macro-details"><summary>Methodology and qualified project comparison</summary><p>The main view uses the general reported market. Qualification and benchmark definitions below apply only to this optional specialist comparison.</p>'+marketSummary(cell)+marketBenchmarkStatus(cell)+marketHealth(cell)+marketGroupTable(cell,'suburb','Full market ledger')+'</details>';
   return body;
@@ -4662,20 +5024,16 @@ function marketMacroOverview(cell){
 }
 // __MACRO_MARKET_HELPERS_END__
 function renderCanonicalMarketPage(page){
-  if(['movers','insights'].includes(page)&&typeof PROT!=='undefined'&&PROT&&!protUnlocked)return protLockScreen();
-  if(page==='suburb'&&!activeSub){
-    const first=[...(marketData(marketCurrentScope(),'listing').suburbs||[])].sort((a,b)=>(b.inventory_total||0)-(a.inventory_total||0))[0];
-    if(first){setActiveSuburbName(first.suburb,first.state);if(typeof syncNavigationChrome==='function')syncNavigationChrome();}
-  }
+  if(['movers','insights'].includes(page)&&typeof PROT!=='undefined'&&PROT&&!protUnlocked)return '<section class="jr-locked"><h1>'+jrPages[page][0]+'</h1>'+protLockScreen()+jrMove('overview')+'</section>';
   const E=askingSoldEscape,titles={overview:'Market Overview',pricing:'Price Analysis',velocity:'Sales Velocity & Supply',corridors:'Growth Corridor Index',suburb:'Suburb Profile',registry:'Parcel Ledger',health:'Market Health',insights:'Market Insights',movers:'Market Movers',compare:'Market Comparison Tool'};
   const cell=marketCurrentScope(),data=marketData(cell),asking=marketData(cell,'listing'),ts=cell?.ts||marketEmptyTS(),filters=marketFilters();
   const scopeLabel=page==='compare'?'Each card selects its own state and market · source '+(filters.source||'all providers'):[filters.estate,filters.suburb,filters.corridor,filters.lga,filters.state||'All tracked states',filters.source].filter(Boolean).join(' · ');
   let body='';
-  if(page==='compare')body=marketCompare();
+  if(page==='compare')body=jrCompare();
   else if(!cell)body='<div class="market-empty" role="status">No exact aggregate matches these filters. Clear a conflicting geography or source filter; broader medians and portal-only rows are not substituted.</div>';
   else if(page==='overview')body=marketMacroOverview(cell);
-  else if(page==='suburb'||page==='corridors')body=marketWholeMarketPage(cell,page);
-  else if(page==='registry')body='<div class="market-actions"><button onclick="marketUi.portalDetails=false;render()">Merged aggregate ledger</button><button onclick="marketUi.portalDetails=true;render()">Portal source details</button><a href="https://intelligence.grangedevelopment.com/" target="_blank" rel="noopener">Grange Intelligence · authenticated detail</a></div>'+marketSummary(cell)+(marketUi.portalDetails?marketPortalDetails():'<div class="market-actions">'+['suburb','lga','estate'].map(d=>'<button data-dimension="'+d+'" onclick="marketUi.registryGroup=this.dataset.dimension;render()">By '+d+'</button>').join('')+'</div>'+marketGroupTable(cell,marketUi.registryGroup,'Merged Parcel Ledger'));
+  else if(page==='suburb'||page==='corridors')body=page==='suburb'&&!activeSub?'':marketWholeMarketPage(cell,page);
+  else if(page==='registry')body='<div class="market-actions"><button aria-pressed="'+(!marketUi.portalDetails)+'" onclick="marketUi.portalDetails=false;render()">Grouped lots</button><button aria-pressed="'+marketUi.portalDetails+'" onclick="marketUi.portalDetails=true;render()">Portal records</button><a href="https://intelligence.grangedevelopment.com/" target="_blank" rel="noopener">Grange Intelligence · authenticated detail</a></div>'+jrFold('Totals and source notes',marketSummary(cell))+(marketUi.portalDetails?marketPortalDetails():'<div class="market-actions">'+['suburb','lga','estate'].map(d=>'<button aria-pressed="'+(marketUi.registryGroup===d)+'" data-dimension="'+d+'" onclick="marketUi.registryGroup=this.dataset.dimension;render()">By '+d+'</button>').join('')+'</div>'+marketGroupTable(cell,marketUi.registryGroup,'Merged Parcel Ledger'));
   else if(page==='movers'){
     body=marketRenderMovers(cell);
   }else{
@@ -4698,7 +5056,7 @@ function renderCanonicalMarketPage(page){
         +marketCard('Published Commentary',cacheMatches?'Commentary matches the current canonical input fingerprint':'Cached commentary withheld because its canonical input fingerprint is missing or stale',feed.map(item=>'<article><h3>'+E(item.title)+'</h3><p>'+E(item.narrative)+'</p></article>').join('')||'<p>No current commentary for this exact scope.</p>')+'<div class="market-grid">'+marketTrend(cell,'Market Price History','medPrice',{asking:true})+marketRankChart(cell,'suburb','med_rate','Current Asking by Suburb','listing')+'</div>'+marketTitleAndIncentives(cell)+marketCapitalGrowth(cell);
     }
   }
-  return '<div class="fi canonical-market-page" data-canonical-page="'+E(page)+'">'+(['overview','suburb','corridors'].includes(page)?marketMacroHeader():sec(E(titles[page]||page),E(scopeLabel))+'<p class="market-basis">'+E((page==='movers'?'Actual achieved sale events':marketModeLabel()))+' · as of '+E(marketAsOf()||'not recorded')+'. Achieved series count transactions; availability counts physical lots. Five distinct eligible lots are required for price, area and rate statistics.</p>'+marketCoverageCue(filters)+marketControls(page))+body+'</div>';
+  return jrWrap(page,cell,body);
 }
 // __CANONICAL_MARKET_UI_END__
 
@@ -8017,7 +8375,7 @@ function renderCompareCharts() {
 function render(){
   const main=document.getElementById('main'),previousMainScrollTop=main.scrollTop;
   main.classList.toggle('coverage-view',pg==='coverage');
-  main.classList.toggle('macro-overview',['overview','suburb','corridors','coverage'].includes(pg)&&canonicalMarketEnabled());
+  main.classList.toggle('macro-overview',canonicalMarketEnabled());main.classList.toggle('journey',canonicalMarketEnabled());
   // Destroy ALL Chart.js instances before wiping innerHTML to prevent memory leaks
   cjsDestroyAll();
   // Also null legacy refs so initTrendChart / initVelRateChart don't try to destroy stale handles
@@ -8042,7 +8400,7 @@ function render(){
   renderProductionStatus();
   const P={overview:renderOverview,pricing:renderPricing,velocity:renderVelocity,corridors:renderCorridors,suburb:renderSuburb,registry:renderRegistry,health:renderHealth,insights:renderInsights,movers:renderMovers,compare:renderCompare,coverage:renderDataCoverage};
   const content=document.getElementById('content'),openDisclosures=marketCaptureDisclosures(content,pg);
-  content.innerHTML=P[pg]();
+  content.innerHTML=(canonicalMarketEnabled()?jrNav(pg):'')+P[pg]();
   marketRestoreDisclosures(content,openDisclosures,pg);
   // Scope may be resolved while rendering (for example the initial suburb),
   // so key the actual rendered market after restoring its disclosure heights.
